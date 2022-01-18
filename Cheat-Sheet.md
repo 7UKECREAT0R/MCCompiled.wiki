@@ -5,11 +5,14 @@
 `<string: ___>` - Same as string literal but can contain in-game variables by wrapping them in {brackets}. <br />
 `<int: ___>` - Any integral value. <br />
 `<decimal: ___>` - Any decimal or integral value. <br />
+`<pos: ___>` - A location in the world. e.g. 2, -999, ~10, ^58 <br />
 `<operator: ___>` - Any comparison operator: <, <=, ==, !=, >=, or >. <br />
 `<selector: ___>` - Any target selector: @a, @s, @e, or @p. <br />
+`<direction: ___>` - A local direction relative to an entity: up, down, left, right, forward, backward. <br />
+`<gamemode: ___>` - Any player gamemode. adventure, creative, or survival. <br />
 `<entity: ___>` - Any entity selector object. ***to be documented*** <br />
-`<struct: ___>` - Any user-defined struct name.
-`<var: ___>` - Any user-defined variable (not preprocessor).
+`<struct: ___>` - Any user-defined struct name. <br />
+`<var: ___>` - Any user-defined variable (not preprocessor). <br />
 
 ## Preprocessor
 *Variables* <br />
@@ -27,8 +30,8 @@
 
 *Logic* <br />
 `$repeat` `<int: amount>` - Repeat following block x times. <br />
-`$if` `<string: name>` `<operator: comparison>` `<any: other>` - Preprocessor if statement. Followed by a statement or block. <br />
-`$else` - Preprocessor else. <br />
+`$if` `<string: name>` `<operator: comparison>` `<any: other>` - Preprocessor if-statement. <br />
+`$else` - Preprocessor else-statement. <br />
 `$macro` `<string: name>` `<any: args...>` - Define/call a macro depending on if it's followed by a block. <br />
 
 *Other* <br />
@@ -39,22 +42,29 @@
 *Actions* <br />
 `mc` `<string: command>` - Append Minecraft command manually. <br />
 `select` `<selector: selector>` - Set the selection base for proceeding commands. <br />
-`tp` `<decimal: x>` `<decimal: y>` `<decimal: z>` - Teleport the selected entities to a position. <br />
+`tp` `<pos: x, y, z>` - Teleport the selected entities to a position. <br />
 `tp` `<entity: other>` - Teleport selected entities to another entity. <br />
-`face` `<decimal: x>` `<decimal: y>` `<decimal: z>` - Faces the selected entities towards a position.
-`face` `<decimal: rotX>` `<decimal: rotY>` - Faces the selected entity at an angle.
-`block` `<string: block>` `<int: x>` `<int: y>` `<int: z>` `[int: data]` - Set a block at a position.
-`block` `destroy` `<string: block>` `<int: x>` `<int: y>` `<int: z>` `[int: data]` - Set a block at a position, destroying the old one.
-`block` `keep` `<string: block>` `<int: x>` `<int: y>` `<int: z>` `[int: data]` - Set a block at a position, destroying the old one.
-
+`move` `<direction: dir>` `<int: amount>` - Move the selected entities in a direction relative to where they're facing. <br />
+`face` `<pos: x, y, z>` - Faces the selected entities towards a position. <br />
+`face` `<pos: rotX, rotY>` - Faces the selected entity at an angle. <br />
+`block` `<string: block>` `<pos: x, y, z>` `[int: data]` - Set a block at a position. <br />
+`block` `destroy` `<string: block>` `<pos: x, y, z>` `[int: data]` - Set a block at a position, destroying the old one. <br />
+`block` `keep` `<string: block>` `<pos: x, y, z>` `[int: data]` - Set a block at a position, destroying the old one. <br />
+`fill` `<string: block>` `<pos: x1, y1, z1, x2, y2, z2>` - Fill an area with blocks. <br />
+`fill` `destroy` `<string: block>` `<pos: x1, y1, z1, x2, y2, z2>` - Fill an area with blocks. <br />
+`fill` `keep` `<string: block>` `<pos: x1, y1, z1, x2, y2, z2>` - Fill an area with blocks. <br />
+`replace` `<string: src>` `[int: srcData]` `<pos: x1, y1, z1, x2, y2, z2>` `<string: dst>` `[int: dstData]` - Replace src blocks with dst in area. <br />
+`replace` `destroy` `<string: src>` `[int: srcData]` `<pos: x1, y1, z1, x2, y2, z2>` `<string: dst>` `[int: dstData]` - Replace src blocks with dst in area. <br />
+`replace` `keep` `<string: src>` `[int: srcData]` `<pos: x1, y1, z1, x2, y2, z2>` `<string: dst>` `[int: dstData]` - Replace src blocks with dst in area. <br />
+`kill` - Kill the selected entities.
 
 *Textual* <br />
 `print` `<fstring: text>` - Print a message in chat to the whole game. <br />
 `printp` `<fstring: text>` - Print a message in chat to the selected entity/player. <br />
-`title` `times` `<int: in>` `<int: stay>` `<int: out>` - Set the timings, in ticks, for the next title appearance on the selected player. <br />
+`title` `times` `<int: in, stay, out>` - Set the timings, in ticks, for the next title appearance on the selected player. <br />
 `title` `subtitle` `<fstring: text>` - Set the subtitle for the next title appearance on the selected player. <br />
 `title` `<fstring: text>` - Show a title to the selected player, if any. Applies subtitle and times if set. <br />
-`actionbar` `times` `<int: in>` `<int: stay>` `<int: out>` - Set the timings, in ticks, for the next actionbar appearance on the selected player. <br />
+`actionbar` `times` `<int: in, stay, out>` - Set the timings, in ticks, for the next actionbar appearance on the selected player. <br />
 `actionbar` `<fstring: text>` - Show an actionbar to the selected player, if any. <br />
 
 *Variables* <br />
@@ -62,11 +72,28 @@
 `define` `int` `<string: name>` - Define an integer variable. <br />
 `define` `decimal` `<int: precision>` `<string: name>` - Define a decimal variable with precision. <br />
 `define` `bool` `<string: name>` - Define a boolean variable. <br />
-`define` `time` `<string: name>` - Define an int variable which fstring's to a MM:SS representation.
+`define` `time` `<string: name>` - Define an int variable which fstring's to a MM:SS representation. <br />
 `define` `<struct: structure>` `<string: name>` - Define a variable from a struct. <br />
 `init` `<var: variable>` - Initialize a variable to 0 if the selected entity doesn't have it set. <br />
 
 *Logic* <br />
-`if` `<var: name>` `<operator: comparison>` `<any: other>` - If statement. Followed by single statement or block.
-`else` - Else statement. Checks the inverse of the last if statement.
-`halt` - Halts execution of the function.
+`if` `<var: name>` `<operator: comparison>` `<any: other>` - Variable if-statement. <br />
+`if` `block` `<pos: x, y, z>` `<string: block>` `[int: data]` - Check if a block exists at a position. <br />
+`if` `near` `<pos: x, y, z>` `<int: radius>` `[int: minRadius]` - Check for selected entities in spherical area. <br />
+`if` `inside` `<pos: sizeX, sizeY, sizeZ>` `[pos: x, y, z]` - Check for selected entities in cubic area. <br />
+`if` `type` `<string: type>` - Check if the selected entity is of a type. <br />
+`if` `family` `<string: family>` - Check if the selected entity is in an entity family. e.g. "monster" <br />
+`if` `tag` `<string: tag>` - Check if the selected entity is tagged. <br />
+`if` `mode` `<gamemode: mode>` - Check if the selected player is in a certain gamemode. <br />
+`if` `mode` `<int: mode>` - Check if the selected player is in a certain gamemode using an integer instead. <br />
+`if` `level` `<int: min>` `[int: max]` - Check if the selected player is within a certain level range. <br />
+`if` `name` `<string: name>` - Check for selected entities that have a certain name. Both players and nametagged entities work. <br />
+`if` `limit` `<int: amount>` - If you have multiple entities selected, limit the selection count. <br />
+`if` `not` `...` - Invert any of the above if-statements. <br />
+`else` - Else-statement. Checks the inverse of the last if-statement. <br />
+`halt` - Halts execution of the function. <br />
+
+## Builders
+Builders are used when commands take in more complex arguments or multiple types of the same argument. <br />
+
+`give` todo
