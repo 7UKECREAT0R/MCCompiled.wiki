@@ -31,7 +31,8 @@
 `$strlower` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to all lowercase (stored in dst). <br />
 
 *Logic* <br />
-`$repeat` `<int: amount>` - Repeat following block x times. <br />
+`$repeat` `<int: amount>` - Repeat following block/statement x times. <br />
+`$repeat` `<int: amount>` `<identifier: i>` - Repeat following block/statement x times, holding the current iteration in a variable. <br />
 `$if` `<identifier: name>` `<operator: comparison>` `<any: other>` - Preprocessor if-statement. <br />
 `$else` - Preprocessor else-statement. <br />
 `$macro` `<identifier: name>` `<any: args...>` - Define/call a macro depending on if it's followed by a block. <br />
