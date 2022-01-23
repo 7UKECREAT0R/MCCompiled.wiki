@@ -25,6 +25,7 @@
 `$mul` `<identifier: variable>` `<any: value>` - Multiply preprocessor variable. <br />
 `$div` `<identifier: variable>` `<any: value>` - Divide preprocessor variable. <br />
 `$mod` `<identifier: variable>` `<any: value>` - Modulo preprocessor variable. <br />
+`$swap` `<identifier: a>` `<identifier: b>` - Swap the values of two preprocessor variables. <br />
 `$strfriendly` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to a user-friendly name (stored in dst). <br />
 `$strupper` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to all uppercase (stored in dst). <br />
 `$strlower` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to all lowercase (stored in dst). <br />
