@@ -1,8 +1,9 @@
 # Complete Statement Cheat Sheet
 ## Argument Types
-`<any: ___>` - Anything goes. <br />
+`<any: ___>` - Anything goes.<br />
 `<string: ___>` - A string literal surrounded in "quotations." <br />
-`<string: ___>` - Same as string literal but can contain in-game variables by wrapping them in {brackets}. <br />
+`<fstring: ___>` - Same as string literal but can contain in-game variables by wrapping them in {brackets}. <br />
+`<identifier: ___>` - An identifiable name. Does not need quotes and cannot contain spaces/special characters. <br />
 `<int: ___>` - Any integral value. <br />
 `<decimal: ___>` - Any decimal or integral value. <br />
 `<pos: ___>` - A location in the world. e.g. 2, -999, ~10, ^58 <br />
@@ -16,23 +17,23 @@
 
 ## Preprocessor
 *Variables* <br />
-`$var` `<string: variable>` `<any: value>` - Set a preprocessor variable. <br />
-`$inc` `<string: variable>` - Increment preprocessor variable. (Add 1) <br />
-`$dec` `<string: variable>` - Decrement preprocessor variable. (Subtract 1) <br />
-`$add` `<string: variable>` `<any: value>` - Add to preprocessor variable. <br />
-`$sub` `<string: variable>` `<any: value>` - Subtract from preprocessor variable. <br />
-`$mul` `<string: variable>` `<any: value>` - Multiply preprocessor variable. <br />
-`$div` `<string: variable>` `<any: value>` - Divide preprocessor variable. <br />
-`$mod` `<string: variable>` `<any: value>` - Modulo preprocessor variable. <br />
-`$strfriendly` `<string: variable>` `<string: dst>` - Convert the text of a variable to a user-friendly name (stored in dst). <br />
-`$strupper` `<string: variable>` `<string: dst>` - Convert the text of a variable to all uppercase (stored in dst). <br />
-`$strlower` `<string: variable>` `<string: dst>` - Convert the text of a variable to all lowercase (stored in dst). <br />
+`$var` `<identifier: variable>` `<any: value>` - Set a preprocessor variable. <br />
+`$inc` `<identifier: variable>` - Increment preprocessor variable. (Add 1) <br />
+`$dec` `<identifier: variable>` - Decrement preprocessor variable. (Subtract 1) <br />
+`$add` `<identifier: variable>` `<any: value>` - Add to preprocessor variable. <br />
+`$sub` `<identifier: variable>` `<any: value>` - Subtract from preprocessor variable. <br />
+`$mul` `<identifier: variable>` `<any: value>` - Multiply preprocessor variable. <br />
+`$div` `<identifier: variable>` `<any: value>` - Divide preprocessor variable. <br />
+`$mod` `<identifier: variable>` `<any: value>` - Modulo preprocessor variable. <br />
+`$strfriendly` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to a user-friendly name (stored in dst). <br />
+`$strupper` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to all uppercase (stored in dst). <br />
+`$strlower` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to all lowercase (stored in dst). <br />
 
 *Logic* <br />
 `$repeat` `<int: amount>` - Repeat following block x times. <br />
-`$if` `<string: name>` `<operator: comparison>` `<any: other>` - Preprocessor if-statement. <br />
+`$if` `<identifier: name>` `<operator: comparison>` `<any: other>` - Preprocessor if-statement. <br />
 `$else` - Preprocessor else-statement. <br />
-`$macro` `<string: name>` `<any: args...>` - Define/call a macro depending on if it's followed by a block. <br />
+`$macro` `<identifier: name>` `<any: args...>` - Define/call a macro depending on if it's followed by a block. <br />
 
 *Other* <br />
 `$include` `<string: file>` - Include another MCC file. <br />
