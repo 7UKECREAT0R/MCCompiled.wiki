@@ -83,7 +83,7 @@
 `if` `<var: name>` `<operator: comparison>` `<any: other>` - Variable if-statement. <br />
 `if` `block` `<pos: x, y, z>` `<string: block>` `[int: data]` - Check if a block exists at a position. <br />
 `if` `near` `<pos: x, y, z>` `<int: radius>` `[int: minRadius]` - Check for selected entities in spherical area. <br />
-`if` `inside` `<pos: sizeX, sizeY, sizeZ>` `[pos: x, y, z]` - Check for selected entities in cubic area. <br />
+`if` `inside` `<pos: x, y, z>` `<int: sizeX, sizeY, sizeZ>` - Check for selected entities in cubic area. <br />
 `if` `type` `<string: type>` - Check if the selected entity is of a type. <br />
 `if` `family` `<string: family>` - Check if the selected entity is in an entity family. e.g. "monster" <br />
 `if` `tag` `<string: tag>` - Check if the selected entity is tagged. <br />
