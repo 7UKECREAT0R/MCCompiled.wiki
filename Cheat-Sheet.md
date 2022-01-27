@@ -11,6 +11,7 @@
 `<selector: ___>` - Any target selector: @a, @s, @e, or @p. <br />
 `<direction: ___>` - A local direction relative to an entity: up, down, left, right, forward, backward. <br />
 `<gamemode: ___>` - Any player gamemode. adventure, creative, or survival. <br />
+`<enchantment: ___>` - Any enchantment name. (e.g., sharpness) <br />
 `<entity: ___>` - Any entity selector object. ***to be documented*** <br />
 `<struct: ___>` - Any user-defined struct name. <br />
 `<var: ___>` - Any user-defined variable (not preprocessor). <br />
@@ -97,6 +98,13 @@
 `halt` - Halts execution of the function. <br />
 
 ## Builders
-Builders are used when commands take in more complex arguments or multiple types of the same argument. <br />
+Builders are used when commands take in more complex arguments or allow multiple types of the same argument. The statement begins with traditional required and optional arguments; after that, you can begin adding the builder values. <br />
 
-`give` todo
+`give` `<string: item>` `[int: amount]` `[int: data]` - Give the selected player an item. <br />
+>    `keep` - This item should be kept in the player's inventory after death. <br />
+>    `lockinventory` - This item cannot be removed from the player's inventory. <br />
+>    `lockslot` - This item cannot be moved from its slot or removed in any way. <br />
+>    `canplaceon:` `<string: block>` - This item can be placed on a certain block in adventure mode. <br />
+>    `candestroy:` `<string: block>` - This item can destroy a certain block in adventure mode. <br />
+>    `enchant:` `<enchantment: type>` `<int: level>` - This item should be enchanted. <br />
+>    `name:` `<string: name>` - This item should have a custom name. <br />
