@@ -8,11 +8,10 @@
 `<decimal: ___>` - Any decimal or integral value. <br />
 `<pos: ___>` - A location in the world. e.g. 2, -999, ~10, ^58 <br />
 `<operator: ___>` - Any comparison operator: <, <=, ==, !=, >=, or >. <br />
-`<selector: ___>` - Any target selector: @a, @s, @e, or @p. <br />
+`<selector: ___>` - Any target selector: @a, @s, @e, or @p. Optionally with regular minecraft selectors: e.g., [type=Zombie] <br />
 `<direction: ___>` - A local direction relative to an entity: up, down, left, right, forward, backward. <br />
 `<gamemode: ___>` - Any player gamemode. adventure, creative, or survival. <br />
 `<enchantment: ___>` - Any enchantment name. (e.g., sharpness) <br />
-`<entity: ___>` - Any entity selector object. ***to be documented*** <br />
 `<struct: ___>` - Any user-defined struct name. <br />
 `<var: ___>` - Any user-defined variable (not preprocessor). <br />
 
@@ -47,7 +46,7 @@
 `mc` `<string: command>` - Append Minecraft command manually. <br />
 `select` `<selector: selector>` - Set the selection base for proceeding commands. <br />
 `tp` `<pos: x, y, z>` - Teleport the selected entities to a position. <br />
-`tp` `<entity: other>` - Teleport selected entities to another entity. <br />
+`tp` `<selector: other>` - Teleport selected entities to another entity. <br />
 `move` `<direction: dir>` `<int: amount>` - Move the selected entities in a direction relative to where they're facing. <br />
 `face` `<pos: x, y, z>` - Faces the selected entities towards a position. <br />
 `face` `<pos: rotX, rotY>` - Faces the selected entity at an angle. <br />
