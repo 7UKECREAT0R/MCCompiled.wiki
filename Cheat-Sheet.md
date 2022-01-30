@@ -51,7 +51,7 @@
 `move` `<direction: dir>` `<int: amount>` - Move the selected entities in a direction relative to where they're facing. <br />
 `face` `<pos: x, y, z>` - Faces the selected entities towards a position. <br />
 `face` `<selector: entity>` - Faces the selected entities towards another entity. <br />
-`facehere` `<selector: entity>` - Faces another set of entities  <br />
+`facehere` `<selector: entity>` - Faces another entity towards the selected entity. <br />
 `rotate` `<int: ry>` `[int: rx]` - Rotates the selected entity relative to its current rotation. <br />
 `block` `<string: block>` `<pos: x, y, z>` `[int: data]` - Set a block at a position. <br />
 `block` `destroy` `<string: block>` `<pos: x, y, z>` `[int: data]` - Set a block at a position, destroying the old one. <br />
