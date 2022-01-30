@@ -61,7 +61,8 @@
 `replace` `<string: src>` `[int: srcData]` `<pos: x1, y1, z1, x2, y2, z2>` `<string: dst>` `[int: dstData]` - Replace src blocks with dst in area. <br />
 `replace` `destroy` `<string: src>` `[int: srcData]` `<pos: x1, y1, z1, x2, y2, z2>` `<string: dst>` `[int: dstData]` - Replace src blocks with dst in area. <br />
 `replace` `keep` `<string: src>` `[int: srcData]` `<pos: x1, y1, z1, x2, y2, z2>` `<string: dst>` `[int: dstData]` - Replace src blocks with dst in area. <br />
-`kill` - Kill the selected entities.
+`kill [selector: others]` - Kill the selected entities or optionally other entities.
+`remove [selector: others]` - Immediately remove this entity or optionally other entities from the world.
 
 *Textual* <br />
 `print` `<fstring: text>` - Print a message in chat to the whole game. <br />
