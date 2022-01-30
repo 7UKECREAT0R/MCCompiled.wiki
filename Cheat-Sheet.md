@@ -56,11 +56,12 @@
 `block` `<string: block>` `<pos: x, y, z>` `[int: data]` - Set a block at a position. <br />
 `block` `destroy` `<string: block>` `<pos: x, y, z>` `[int: data]` - Set a block at a position, destroying the old one. <br />
 `block` `keep` `<string: block>` `<pos: x, y, z>` `[int: data]` - Set a block at a position, destroying the old one. <br />
-`fill` `<string: block>` `<pos: x1, y1, z1, x2, y2, z2>` - Fill an area with blocks. <br />
-`fill` `destroy` `<string: block>` `<pos: x1, y1, z1, x2, y2, z2>` - Fill an area with blocks, destroying the old ones. <br />
-`fill` `keep` `<string: block>` `<pos: x1, y1, z1, x2, y2, z2>` - Fill an area with blocks, but keep existing blocks. <br />
-`fill` `hollow` `<string: block>` `<pos: x1, y1, z1, x2, y2, z2>` - Fill an area with blocks, hollowing the inside. <br />
-`fill` `outline` `<string: block>` `<pos: x1, y1, z1, x2, y2, z2>` - Fill just an outline with blocks. <br />
+`fill` `<string: block>` `<pos: x1, y1, z1, x2, y2, z2>` `[int: data]` - Fill an area with blocks. <br />
+`fill` `destroy` `<string: block>` `<pos: x1, y1, z1, x2, y2, z2>` `[int: data]` - Fill an area with blocks, destroying the old ones. <br />
+`fill` `keep` `<string: block>` `<pos: x1, y1, z1, x2, y2, z2>` `[int: data]` - Fill an area with blocks, but keep existing blocks. <br />
+`fill` `hollow` `<string: block>` `<pos: x1, y1, z1, x2, y2, z2>` `[int: data]` - Fill an area with blocks, hollowing the inside. <br />
+`fill` `outline` `<string: block>` `<pos: x1, y1, z1, x2, y2, z2>` `[int: data]` - Fill just an outline with blocks. <br />
+`scatter` `<string: block>` `<int: percent>` `<int: data>` `<pos: x1, y1, z1, x2, y2, z2>` `[string: seed]` - Scatter an area with blocks randomly. <br />
 `replace` `<string: src>` `[int: srcData]` `<pos: x1, y1, z1, x2, y2, z2>` `<string: dst>` `[int: dstData]` - Replace src blocks with dst in area. <br />
 `replace` `destroy` `<string: src>` `[int: srcData]` `<pos: x1, y1, z1, x2, y2, z2>` `<string: dst>` `[int: dstData]` - Replace src blocks with dst in area, destroying old ones. <br />
 `replace` `outline` `<string: src>` `[int: srcData]` `<pos: x1, y1, z1, x2, y2, z2>` `<string: dst>` `[int: dstData]` - Replace src blocks with dst in area, but only in an outline. <br />
