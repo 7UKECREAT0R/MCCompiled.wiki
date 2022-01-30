@@ -67,13 +67,18 @@
 `remove [selector: others]` - Immediately remove this entity or optionally other entities from the world. <br />
 
 *Textual* <br />
-`print` `<fstring: text>` - Print a message in chat to the whole game. <br />
-`printp` `<fstring: text>` - Print a message in chat to the selected entity/player. <br />
-`title` `times` `<int: in, stay, out>` - Set the timings, in ticks, for the next title appearance on the selected player. <br />
-`title` `subtitle` `<fstring: text>` - Set the subtitle for the next title appearance on the selected player. <br />
-`title` `<fstring: text>` - Show a title to the selected player, if any. Applies subtitle and times if set. <br />
-`actionbar` `times` `<int: in, stay, out>` - Set the timings, in ticks, for the next actionbar appearance on the selected player. <br />
-`actionbar` `<fstring: text>` - Show an actionbar to the selected player, if any. <br />
+`globalprint` `<fstring: text>` - Print a message in chat to the whole game. <br />
+`print` `<fstring: text>` - Print a message in chat to the selected entity/player. <br />
+`globaltitle` `times` `<int: in, stay, out>` - Set the timings, in ticks, for the next title appearance for all players. <br />
+`globaltitle` `subtitle` `<fstring: text>` - Set the subtitle for the next title appearance for all players. <br />
+`globaltitle` `<fstring: text>` - Show a title to all players. Applies subtitle and times if set. <br />
+`title` `times` `<int: in, stay, out>` - Set the timings, in ticks, for the next title appearance for the selected players. <br />
+`title` `subtitle` `<fstring: text>` - Set the subtitle for the next title appearance for the selected  players. <br />
+`title` `<fstring: text>` - Show a title to the selected players. Applies subtitle and times if set. <br />
+`globalactionbar` `times` `<int: in, stay, out>` - Set the timings, in ticks, for the next actionbar appearance on all players. <br />
+`globalactionbar` `<fstring: text>` - Show an actionbar to all players. <br />
+`actionbar` `times` `<int: in, stay, out>` - Set the timings, in ticks, for the next actionbar appearance on the selected players. <br />
+`actionbar` `<fstring: text>` - Show an actionbar to the selected players. <br />
 
 *Variables* <br />
 `define` `<string: name>` - Define an integer variable. (default) <br />
