@@ -51,6 +51,7 @@
 `move` `<direction: dir>` `<int: amount>` - Move the selected entities in a direction relative to where they're facing. <br />
 `face` `<pos: x, y, z>` - Faces the selected entities towards a position. <br />
 `face` `<selector: entity>` - Faces the selected entities towards another entity. <br />
+`facehere` `<selector: entity>` - Faces another set of entities  <br />
 `rotate` `<int: ry>` `[int: rx]` - Rotates the selected entity relative to its current rotation. <br />
 `block` `<string: block>` `<pos: x, y, z>` `[int: data]` - Set a block at a position. <br />
 `block` `destroy` `<string: block>` `<pos: x, y, z>` `[int: data]` - Set a block at a position, destroying the old one. <br />
@@ -61,8 +62,8 @@
 `replace` `<string: src>` `[int: srcData]` `<pos: x1, y1, z1, x2, y2, z2>` `<string: dst>` `[int: dstData]` - Replace src blocks with dst in area. <br />
 `replace` `destroy` `<string: src>` `[int: srcData]` `<pos: x1, y1, z1, x2, y2, z2>` `<string: dst>` `[int: dstData]` - Replace src blocks with dst in area. <br />
 `replace` `keep` `<string: src>` `[int: srcData]` `<pos: x1, y1, z1, x2, y2, z2>` `<string: dst>` `[int: dstData]` - Replace src blocks with dst in area. <br />
-`kill [selector: others]` - Kill the selected entities or optionally other entities.
-`remove [selector: others]` - Immediately remove this entity or optionally other entities from the world.
+`kill [selector: others]` - Kill the selected entities or optionally other entities. <br />
+`remove [selector: others]` - Immediately remove this entity or optionally other entities from the world. <br />
 
 *Textual* <br />
 `print` `<fstring: text>` - Print a message in chat to the whole game. <br />
