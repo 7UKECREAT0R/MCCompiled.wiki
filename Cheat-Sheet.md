@@ -5,8 +5,8 @@
 `<fstring: ___>` - Same as string literal but can contain in-game variables by wrapping them in {brackets}. <br />
 `<identifier: ___>` - An identifiable name. Does not need quotes and cannot contain spaces/special characters. <br />
 `<int: ___>` - Any integral value. <br />
-`<decimal: ___>` - Any decimal or integral value. <br />
-`<pos: ___>` - A location in the world. e.g. 2, -999, ~10, ^58 <br />
+`<number: ___>` - Any decimal or integral value. <br />
+`<pos: ___>` - A location in the world that can be either direct or relative. e.g. 2, -999, ~10, ^58 <br />
 `<operator: ___>` - Any comparison operator: <, <=, ==, !=, >=, or >. <br />
 `<selector: ___>` - Any target selector: @a, @s, @e, or @p. Optionally with regular minecraft selectors: e.g., [type=Zombie] <br />
 `<direction: ___>` - A local direction relative to an entity: up, down, left, right, forward, backward. <br />
@@ -25,7 +25,7 @@
 `$mul` `<identifier: variable>` `<any: value>` - Multiply preprocessor variable. <br />
 `$div` `<identifier: variable>` `<any: value>` - Divide preprocessor variable. <br />
 `$mod` `<identifier: variable>` `<any: value>` - Modulo preprocessor variable. <br />
-`$swap` `<identifier: a>` `<identifier: b>` - Swap the values of two preprocessor variables. <br />
+`$swap` `<identifier: a, b>` - Swap the values of two preprocessor variables. <br />
 `$strfriendly` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to a user-friendly name (stored in dst). <br />
 `$strupper` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to all uppercase (stored in dst). <br />
 `$strlower` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to all lowercase (stored in dst). <br />
@@ -48,7 +48,7 @@
 `tp` `<pos: x, y, z>` `[pos: ry, rx]` - Teleport the selected entities to a position; optionally with rotation.<br />
 `tp` `<selector: other>` - Teleport selected entities to another entity. <br />
 `tphere` `<selector: entity>` `[pos: offsetX, offsetY, offsetZ]`- Teleport entities to the selected entity, optionally offset. <br />
-`move` `<direction: dir>` `<int: amount>` - Move the selected entities in a direction relative to where they're facing. <br />
+`move` `<direction: dir>` `<number: amount>` - Move the selected entities in a direction relative to where they're facing. <br />
 `face` `<pos: x, y, z>` - Faces the selected entities towards a position. <br />
 `face` `<selector: entity>` - Faces the selected entities towards another entity. <br />
 `facehere` `<selector: entity>` - Faces another entity towards the selected entity. <br />
@@ -103,6 +103,7 @@
 `if` `name` `<string: name>` - Check for selected entities that have a certain name. Both players and nametagged entities work. <br />
 `if` `limit` `<int: amount>` - If you have multiple entities selected, limit the selection count. <br />
 `if` `not` `...` - Invert any of the above if-statements. <br />
+`if` `...` & `...` - Adds extra conditions as long as you keep adding & <br />
 `else` - Else-statement. Checks the inverse of the last if-statement. <br />
 `halt` - Halts execution of the function. <br />
 
