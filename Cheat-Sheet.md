@@ -1,7 +1,7 @@
 # Complete Statement Cheat Sheet
 ## Argument Types
 `<any: ___>` - Anything goes.<br />
-`<string: ___>` - A string literal surrounded in "quotations." <br />
+`<string: ___>` - Any text, but if it has spaces, it must be surrounded in "quotations" <br />
 `<fstring: ___>` - Same as string literal but can contain in-game variables by wrapping them in {brackets}. <br />
 `<identifier: ___>` - An identifiable name. Does not need quotes and cannot contain spaces/special characters. <br />
 `<int: ___>` - Any integral value. <br />
