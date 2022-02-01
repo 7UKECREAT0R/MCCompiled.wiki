@@ -35,7 +35,6 @@
 `$repeat` `<int: amount>` `<identifier: i>` - Repeat following block/statement x times, holding the current iteration in a variable. <br />
 `$if` `<identifier: name>` `<operator: comparison>` `<any: other>` - Preprocessor if-statement. <br />
 `$else` - Preprocessor else-statement. <br />
-`$macro` `<identifier: name>` `<any: args...>` - Define/call a macro depending on if it's followed by a block. <br />
 
 *Other* <br />
 `$include` `<string: file>` - Include another MCC file. <br />
@@ -105,7 +104,7 @@
 `if` `not` `...` - Invert any of the above if-statements. <br />
 `if` `...` & `...` - Adds extra conditions as long as you keep adding & <br />
 `else` - Else-statement. Checks the inverse of the last if-statement. <br />
-`halt` - Halts execution of the function. <br />
+`halt` - Halts execution of the function and all parent functions immediately. <br />
 
 ## Builders
 Builders are used when commands take in more complex arguments or allow multiple types of the same argument. The statement begins with traditional required and optional arguments; after that, you can begin adding the builder values. <br />
@@ -118,3 +117,47 @@ Builders are used when commands take in more complex arguments or allow multiple
 >    `candestroy:` `<string: block>` - This item can destroy a certain block in adventure mode. <br />
 >    `enchant:` `<enchantment: type>` `<int: level>` - This item should be enchanted. <br />
 >    `name:` `<string: name>` - This item should have a custom name. <br />
+
+## Macros
+`$macro` `<identifier: name>` `<any: args...>` <br />
+Macros allow you to define a set of commands that can be "pasted" anywhere. Its arguments are passed as preprocessor variables. This is treated as either a definition or a call depending on if there's a block following it. Macro definition example shown here:
+```
+$macro wall size {
+    fill bricks ~ ~ ~ ~$size ~$size ~
+    print "Spawned Brick Wall!"
+}
+```
+Calling this macro will create a 20x20 brick wall:
+```
+$macro wall 20
+```
+
+## Functions
+`function` `<identifier: name>` `<any: args...>` <br />
+`return` `<any: value>`
+
+Functions are almost exactly the same as in any other language. You can define a function with a set of arguments to be passed in through scoreboards; then you can call them by inputting scoreboard values. The advantage of functions over macros is that the state can change, rather than being compiled once. Functions can also return values back to the location it's called at. An example of how to construct a function is shown here:
+```
+function heaven {
+    tp ~ ~100 ~
+    block glass ~ ~-1 ~
+    print "Welcome to Heaven"
+}
+function square x {
+    return x * x
+}
+function min x y {
+    if x < y {
+        return x
+    } else {
+        return y
+    }
+}
+```
+To call a function, just type the name and its parameters, if any. 
+```
+heaven()
+square(7)
+min(20, 7)
+```
+NOTE: Calling `return` _does not stop_ the execution of the function! It simply _sets the return value_ for when the function ends.
