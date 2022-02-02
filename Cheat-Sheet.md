@@ -154,10 +154,10 @@ function min x y {
     }
 }
 ```
-To call a function, just type the name and its parameters, if any. 
+To call a function, just type the name and its parameters, if any. Parameters simply need to be separated by spaces.
 ```
 heaven()
 square(7)
-min(20, 7)
+min(20 7)
 ```
 NOTE: Calling `return` _does not stop_ the execution of the function! It simply _sets the return value_ for when the function ends.
