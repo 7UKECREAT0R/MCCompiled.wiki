@@ -154,7 +154,7 @@ function min x y {
     }
 }
 ```
-To call a function, just type the name and its parameters, if any. Parameters are separated by spaces. Function parameters must be `int`eger types. It's not that this is a technical limitation, it's just that there's no way to know at the time of writing the function what type of variables will be passed in.
+To call a function, just type the name and its parameters, if any. Parameters are separated by spaces. Function parameters must be `int`eger types. It's not that this is a technical limitation, it's just that there's no way to know at the time of writing the function what type of variables will be passed in. If you are ever affected by this limitation, you can always just reference already defined variables since there is no concept of scope in MCC.
 ```
 heaven()
 square(7)
