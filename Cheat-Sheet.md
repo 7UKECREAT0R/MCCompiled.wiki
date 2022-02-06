@@ -154,7 +154,7 @@ function min x y {
     }
 }
 ```
-To call a function, just type the name and its parameters, if any. Parameters simply need to be separated by spaces.
+To call a function, just type the name and its parameters, if any. Parameters are separated by spaces. Function parameters must be `int`eger types. It's not that this is a technical limitation, it's just that there's no way to know at the time of writing the function what type of variables will be passed in.
 ```
 heaven()
 square(7)
