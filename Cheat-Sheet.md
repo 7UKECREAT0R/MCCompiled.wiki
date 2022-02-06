@@ -133,8 +133,8 @@ $macro wall 20
 ```
 
 ## Functions
-`function` `<identifier: name>` `<any: args...>` <br />
-`return` `<any: value>`
+`function` `<identifier: name>` `<identifier: args...>` - Define a function indicated by the following block. <br />
+`return` `<any: value>` - Set the return value for this function when it ends. <br />
 
 Functions are almost exactly the same as in any other language. You can define a function with a set of arguments to be passed in through scoreboards; then you can call them by inputting scoreboard values. The advantage of functions over macros is that the state can change, rather than being compiled once. Functions can also return values back to the location it's called at. An example of how to construct a function is shown here:
 ```
