@@ -25,7 +25,7 @@
 `$mul` `<identifier: variable>` `<any: value>` - Multiply preprocessor variable. <br />
 `$div` `<identifier: variable>` `<any: value>` - Divide preprocessor variable. <br />
 `$mod` `<identifier: variable>` `<any: value>` - Modulo preprocessor variable. <br />
-`$pow` `<identifier: variable>` `<any: power>` - Raise preprocessor variable to a power. Note that powers less than 1 are not supported.
+`$pow` `<identifier: variable>` `<any: power>` - Raise preprocessor variable to a power. Note that powers <1 are not supported. <br />
 `$swap` `<identifier: a, b>` - Swap the values of two preprocessor variables. <br />
 `$strfriendly` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to a user-friendly name (stored in dst). <br />
 `$strupper` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to all uppercase (stored in dst). <br />
