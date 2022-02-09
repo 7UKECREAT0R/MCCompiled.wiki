@@ -1,19 +1,46 @@
 # Complete Statement Cheat Sheet
 ## Argument Types
-`<any: ___>` - Anything goes.<br />
-`<string: ___>` - Any text, but if it has spaces, it must be surrounded in "quotations" <br />
-`<fstring: ___>` - Same as string literal but can contain in-game variables by wrapping them in {brackets}. <br />
-`<identifier: ___>` - An identifiable name. Does not need quotes and cannot contain spaces/special characters. <br />
+`<any: ___>` - Anything goes. <br />
+> The any type is usually context aware and has common sense limits, however it is intended to be a wildcard. 
+
+`<string: ___>` - Any text. <br />
+> The string type can include preprocessor variables inside of it. It's recommended to always surround them in quotations. If you have one word, it's okay to not include the quotations, however sometimes the compiler will treat it as an identifier rather than a string.
+
+`<fstring: ___>` - Formattable string. <br />
+> The fstring is similar to the string but with one key difference: the output is going straight to JSON raw-text in Minecraft. This means you can include variable values by surrounding them in {brackets}. All variables have their own special way of displaying. For example, time variables behave the same as integers, except when they are printed in which the minutes and seconds are calculated.
+
+`<identifier: ___>` - An identifiable name. <br />
+> The identifier is any block of text not surrounded in "quotations" and not starting with $ (indicating a preprocessor variable). It usually indicates a setting for a command or a variable name. Allowed special characters include `#` `$` `_` and `:`
+
 `<int: ___>` - Any integral value. <br />
+> The int is any positive or negative integral input is accepted here that falls into the 32-bit integer limit.
+
 `<number: ___>` - Any decimal or integral value. <br />
-`<pos: ___>` - A location in the world that can be either direct or relative. e.g. 2, -999, ~10, ^58 <br />
+> The number can be any number, positive or negative, that fits inside a 32-bit floating point number. 
+
+`<pos: ___>` - A location in the world that can be either direct or relative.<br />
+> Otherwise known as coord, this can be any number similarly to the two types above. Additionally, the coord can start with ~ or ^ to be relative coordinates. This type is the closest to regular Minecraft coordinates. e.g., 2, -999, ~10, ^58, ~-5.5
+
 `<operator: ___>` - Any comparison operator: <, <=, ==, !=, >=, or >. <br />
-`<selector: ___>` - Any target selector: @a, @s, @e, or @p. Optionally with regular minecraft selectors: e.g., [type=Zombie] <br />
-`<direction: ___>` - A local direction relative to an entity: up, down, left, right, forward, backward. <br />
-`<gamemode: ___>` - Any player gamemode. adventure, creative, or survival. <br />
+> The operator is simply a comparison operator and can be any of the above options. It is used to compare two objects with each other.
+
+`<selector: ___>` - Any target selector. <br />
+> The selector can be any vanilla Minecraft target selector. Selectors start with either @a, @s, @e, or @p. You can optionally provide extra inputs to the selector by using [] after it, same as vanilla Minecraft. e.g. @e[type=Zombie,name="Gerald",c=2]
+
+`<direction: ___>` - A local direction relative to an entity. <br />
+> The direction is exclusively used with the `move` command to act as shorthand for `^a ^b ^c`. Valid options include up, down, left, right, forward, or backward.
+
+`<gamemode: ___>` - Any player game-mode. <br />
+> The game-mode is simply an identifier for a particular game-mode. Valid options include adventure, creative, or survival.
+
 `<enchantment: ___>` - Any enchantment name. (e.g., sharpness) <br />
-`<struct: ___>` - Any user-defined struct name. <br />
-`<var: ___>` - Any user-defined variable (not preprocessor). <br />
+> The enchantment is just any enchantment identifier that is in the game.
+
+`<struct: ___>` - Any user-defined struct. <br />
+> This will be the name of any struct that you have defined using the `struct` command. Used in the `define` command for defining variables of the struct type.
+
+`<var: ___>` - Any user-defined variable. <br />
+> The var is just any reference to an existing variable that had been `define`d.
 
 ## Preprocessor
 *Variables* <br />
@@ -125,7 +152,8 @@ Builders are used when commands take in more complex arguments or allow multiple
 Macros allow you to define a set of commands that can be "pasted" anywhere. Its arguments are passed as preprocessor variables. This is treated as either a definition or a call depending on if there's a block following it. Macro definition example shown here:
 ```
 $macro wall size {
-    fill bricks ~ ~ ~ ~$size ~$size ~
+    $var 
+    fill bricks ~ ~ ~ ~+$size ~+$size ~
     print "Spawned Brick Wall!"
 }
 ```
