@@ -45,7 +45,7 @@
 *Actions* <br />
 `mc` `<string: command>` - Append Minecraft command manually. <br />
 `select` `<selector: selector>` - Set the selection base for proceeding commands. <br />
-`select` `<string: name>` - Set the selection to all entities with a specific name. Shorthand for @e[name="name"]. <br />
+`select` `<string: name>` - Shorthand for @e[name="name"]. Optionally use the format `"name:type"` to set both at once.<br />
 `tp` `<pos: x, y, z>` `[pos: ry, rx]` - Teleport the selected entities to a position; optionally with rotation.<br />
 `tp` `<selector: other>` - Teleport selected entities to another entity. <br />
 `tphere` `<selector: entity>` `[pos: offsetX, offsetY, offsetZ]`- Teleport entities to the selected entity, optionally offset. <br />
