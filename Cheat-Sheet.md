@@ -107,6 +107,7 @@
 `globalactionbar` `<fstring: text>` - Show an actionbar to all players. <br />
 `actionbar` `times` `<int: in, stay, out>` - Set the timings, in ticks, for the next actionbar appearance on the selected players. <br />
 `actionbar` `<fstring: text>` - Show an actionbar to the selected players. <br />
+`say` `<string: text>` - Have the selected entities send a message in chat. <br />
 
 *Variables* <br />
 `define` `<string: name>` - Define an integer variable. (default) <br />
