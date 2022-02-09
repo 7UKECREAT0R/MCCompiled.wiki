@@ -13,10 +13,10 @@
 > The identifier is any block of text not surrounded in "quotations" and not starting with $ (indicating a preprocessor variable). It usually indicates a setting for a command or a variable name. Allowed special characters include `#` `$` `_` and `:`
 
 `<int: ___>` - Any integral value. <br />
-> The int is any positive or negative integral input is accepted here that falls into the 32-bit integer limit.
+> The integer is any positive or negative integral input is accepted here that falls into the 32-bit integer limit. Additionally, if you append the letter `s` to the number, it will convert it from seconds to Minecraft ticks. 'm' turns minutes to ticks, and 'h' hours to ticks.
 
 `<number: ___>` - Any decimal or integral value. <br />
-> The number can be any number, positive or negative, that fits inside a 32-bit floating point number. 
+> The number can be any number, positive or negative, that fits inside a 32-bit floating point number. The same time-letter rules apply as the integer.
 
 `<pos: ___>` - A location in the world that can be either direct or relative.<br />
 > Otherwise known as coord, this can be any number similarly to the two types above. Additionally, the coord can start with ~ or ^ to be relative coordinates. This type is the closest to regular Minecraft coordinates. e.g., 2, -999, ~10, ^58, ~-5.5
