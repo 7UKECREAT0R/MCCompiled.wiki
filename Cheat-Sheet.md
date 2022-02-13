@@ -149,7 +149,9 @@ Builders are used when commands take in more complex arguments or allow multiple
 >    `name:` `<string: name>` - This item should have a custom name. <br />
 
 ## Macros
+##### Syntax
 `$macro` `<identifier: name>` `<any: args...>` <br />
+##### Defining
 Macros allow you to define a set of commands that can be "pasted" anywhere. Its arguments are passed as preprocessor variables. This is treated as either a definition or a call depending on if there's a block following it. Macro definition example shown here:
 ```
 $macro wall size {
@@ -158,15 +160,18 @@ $macro wall size {
     print "Spawned Brick Wall!"
 }
 ```
+##### Calling
 Calling this macro will create a 20x20 brick wall:
 ```
 $macro wall 20
 ```
 
 ## Functions
+##### Syntax
 `function` `<identifier: name>` `<identifier: args...>` - Define a function indicated by the following block. <br />
 `return` `<any: value>` - Set the return value for this function when it ends. <br />
 
+##### Defining
 Functions are almost exactly the same as in any other language. You can define a function with a set of arguments to be passed in through scoreboards; then you can call them by inputting scoreboard values. The advantage of functions over macros is that the state can change, rather than being compiled once. Functions can also return values back to the location it's called at. An example of how to construct a function is shown here:
 ```
 function heaven {
@@ -185,6 +190,7 @@ function min x y {
     }
 }
 ```
+##### Calling
 To call a function, just type the name and its parameters, if any. Parameters are separated by spaces. Function parameters must be `int`eger types. It's not that this is a technical limitation, it's just that there's no way to know at the time of writing the function what type of variables will be passed in. If you are ever affected by this limitation, you can always just reference already defined variables since there is no concept of scope in MCC.
 ```
 heaven()
@@ -194,7 +200,8 @@ min(20 7)
 NOTE: Calling `return` _does not stop_ the execution of the function! It simply _sets the return value_ for when the function ends.
 
 ## Structs
-Structs allow you to define a variable type which holds multiple variables inside of it. Here's a couple of examples:
+##### Defining
+Structs allow you to define a variable type which holds multiple variables inside of it. Struct statements must be followed by a block. Every statement inside the block is treated like a `define` statement without the keyword. so `define int score` would be written as `int score`. All regular statements will be evaluated normally inside of this block (though you shouldn't put code here usually).
 ```
 struct color {
     int red
@@ -202,23 +209,8 @@ struct color {
     int blue
 }
 ```
-```
-struct super_power {
-    int id
-    time timeRemaining
-}
-```
-```
-struct cube {
-    int x
-    int y
-    int z
-    int width
-    int height
-    int depth
-}
-```
-All of these examples are definitions of structures that can later be used to define variables using `define` `<struct: structure>` `<string: name>`. Accessing a field of the variable is as simple as postfixing it with `:fieldName`. For example, using the `color` struct could look like this:
+##### Using
+This example using `color` is a definition of structures that can later be used to define variables. Using `define` `<struct: structure>` `<string: name>` will allow this. Accessing a field of the variable is as simple as postfixing it with `:fieldName`. For example, using the `color` struct in code could look like this:
 ```
 define color team
 team:red = 30
@@ -226,4 +218,5 @@ team:green = 200
 team:blue = 55
 print "Your team color: {team}"
 ```
+##### Extra Functionality
 Print statements support the printing of structs as well, outputting the values of all fields automatically. Structs can be operated with too; if you add two together, their values will be individually operated on in bulk.
