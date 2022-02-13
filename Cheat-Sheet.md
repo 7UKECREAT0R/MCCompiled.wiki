@@ -201,7 +201,7 @@ NOTE: Calling `return` _does not stop_ the execution of the function! It simply 
 
 ## Structs
 ##### Defining
-Structs allow you to define a variable type which holds multiple variables inside of it. Struct statements must be followed by a block. Every statement inside the block is treated like a `define` statement without the keyword. so `define int score` would be written as `int score`. All regular statements will be evaluated normally inside of this block (though you shouldn't put code here usually).
+Structs allow you to define a variable type which holds multiple variables inside of it. Struct statements must be followed by a block. Every statement inside the block is treated like a `define` statement without the keyword. so `define int score` would be written as `int score`.
 ```
 struct color {
     int red
