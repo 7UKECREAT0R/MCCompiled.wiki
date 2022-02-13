@@ -192,3 +192,38 @@ square(7)
 min(20 7)
 ```
 NOTE: Calling `return` _does not stop_ the execution of the function! It simply _sets the return value_ for when the function ends.
+
+## Structs
+Structs allow you to define a variable type which holds multiple variables inside of it. Here's a couple of examples:
+```
+struct color {
+    int red
+    int green
+    int blue
+}
+```
+```
+struct super_power {
+    int id
+    time timeRemaining
+}
+```
+```
+struct cube {
+    int x
+    int y
+    int z
+    int width
+    int height
+    int depth
+}
+```
+All of these examples are definitions of structures that can later be used to define variables using `define` `<struct: structure>` `<string: name>`. Accessing a field of the variable is as simple as postfixing it with `:fieldName`. For example, using the `color` struct could look like this:
+```
+define color team
+team:red = 30
+team:green = 200
+team:blue = 55
+print "Your team color: {team}"
+```
+Print statements support the printing of structs as well, outputting the values of all fields automatically. Structs can be operated with too; if you add two together, their values will be individually operated on in bulk.
