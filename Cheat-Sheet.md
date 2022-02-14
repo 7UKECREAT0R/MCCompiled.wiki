@@ -7,7 +7,7 @@
 > The string type can include preprocessor variables inside of it. It's recommended to always surround them in quotations. If you have one word, it's okay to not include the quotations, however sometimes the compiler will treat it as an identifier rather than a string.
 
 `<fstring: ___>` - Formattable string. <br />
-> The fstring is similar to the string but with one key difference: the output is going straight to JSON raw-text in Minecraft. This means you can include variable values by surrounding them in {brackets}. All variables have their own special way of displaying. For example, time variables behave the same as integers, except when they are printed in which the minutes and seconds are calculated.
+> The fstring is similar to the string but with one key difference: the output is going straight to JSON raw-text in Minecraft. This means you can include variable values or selectors by surrounding them in {brackets}. All variables have their own special way of displaying. For example, time variables behave the same as integers, except when they are printed in which the minutes and seconds are calculated. If you wanted to print the name of the nearest cow, you could write {@e[type=cow,c=1]}. If you wanted to print a variable, {variableName}!
 
 `<identifier: ___>` - An identifiable name. <br />
 > The identifier is any block of text not surrounded in "quotations" and not starting with $ (indicating a preprocessor variable). It usually indicates a setting for a command or a variable name. Allowed special characters include `#` `$` `_` and `:`
