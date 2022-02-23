@@ -155,7 +155,6 @@ Builders are used when commands take in more complex arguments or allow multiple
 Macros allow you to define a set of commands that can be "pasted" anywhere. Its arguments are passed as preprocessor variables. This is treated as either a definition or a call depending on if there's a block following it. Macro definition example shown here:
 ```
 $macro wall size {
-    $var 
     fill bricks ~ ~ ~ ~+$size ~+$size ~
     print "Spawned Brick Wall!"
 }
@@ -168,21 +167,24 @@ $macro wall 20
 
 ## Functions
 ##### Syntax
-`function` `<identifier: name>` `<identifier: args...>` - Define a function indicated by the following block. <br />
+`function` `<identifier: name>` `<type, identifier: args...>` - Define a function indicated by the following block. <br />
 `return` `<any: value>` - Set the return value for this function when it ends. <br />
 
 ##### Defining
-Functions are almost exactly the same as in any other language. You can define a function with a set of arguments to be passed in through scoreboards; then you can call them by inputting scoreboard values. The advantage of functions over macros is that the state can change, rather than being compiled once. Functions can also return values back to the location it's called at. An example of how to construct a function is shown here:
+Functions are almost exactly the same as in any other language. You can define a function with a set of arguments to be passed in through scoreboards; then you can call them by inputting scoreboard values. The advantage of functions over macros is that the state can change during runtime, rather than being run once at compile-time. When defining function parameters, use the same format as defining variables. Functions can also return values back to the location it's called at. An example of how to construct a function is shown here:
 ```
+// Teleports the player to heaven literally
 function heaven {
     tp ~ ~100 ~
     block glass ~ ~-1 ~
     print "Welcome to Heaven"
 }
-function square x {
+// Squares a 2-precision decimal number.
+function square decimal 2 x {
     return x * x
 }
-function min x y {
+// Return the smaller of two integer numbers.
+function min int x int y {
     if x < y {
         return x
     } else {
@@ -191,7 +193,7 @@ function min x y {
 }
 ```
 ##### Calling
-To call a function, just type the name and its parameters, if any. Parameters are separated by spaces. Function parameters must be `int`eger types. It's not that this is a technical limitation, it's just that there's no way to know at the time of writing the function what type of variables will be passed in. If you are ever affected by this limitation, you can always just reference already defined variables since there is no concept of scope in MCC.
+To call a function, just type the name and its parameters, if any. Parameters are separated by spaces.
 ```
 heaven()
 square(7)
