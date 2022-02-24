@@ -117,6 +117,7 @@
 `define` `time` `<string: name>` - Define an int variable which fstring's to a MM:SS representation. <br />
 `define` `<struct: structure>` `<string: name>` - Define a variable from a struct. <br />
 `init` `<var: variable>` - Initialize a variable to 0 if the selected entity doesn't have it set. <br />
+> Note that you can define and assign a variable at the same time. e.g., `define int mana = 20` <br />
 
 *Logic* <br />
 `if` `<var: name>` `<operator: comparison>` `<any: other>` - Variable if-statement. <br />
@@ -170,8 +171,11 @@ $macro wall 20
 `function` `<identifier: name>` `<type, identifier: args...>` - Define a function indicated by the following block. <br />
 `return` `<any: value>` - Set the return value for this function when it ends. <br />
 
+##### Info
+Functions are almost exactly the same as in any other language. You can define a function with a set of arguments to be passed in through scoreboards; then you can call them by inputting scoreboard values. The advantage of functions over macros is that the state can change during runtime, rather than being run once at compile-time. Functions can also return values back to the location it's called at, allowing for more efficient code.
+
 ##### Defining
-Functions are almost exactly the same as in any other language. You can define a function with a set of arguments to be passed in through scoreboards; then you can call them by inputting scoreboard values. The advantage of functions over macros is that the state can change during runtime, rather than being run once at compile-time. When defining function parameters, use the same format as defining variables. Functions can also return values back to the location it's called at. An example of how to construct a function is shown here:
+Defining a function is as simple as starting with `function <identifier: name> <parameters>`. When defining function parameters, use the same format as defining variables. An example of how to construct three different functions is shown here:
 ```
 // Teleports the player to heaven literally
 function heaven {
@@ -199,11 +203,31 @@ heaven()
 square(7)
 min(20 7)
 ```
-NOTE: Calling `return` _does not stop_ the execution of the function! It simply _sets the return value_ for when the function ends.
+> Calling `return` _does not stop_ the execution of the function! It simply _sets the return value_ for when the function reaches the end.
+
+##### Defaults
+Functions can also have default parameters that are considered "optional" to pass in. If you don't pass in that specific parameter, it will be set to the default value instead. To define a default parameter, postfix it with the assignment syntax. An example of a default parameter in a function is shown here:
+```
+function useSpell int manaAmount = 5 {
+    mana -= manaAmount
+    print "You used a spell and it consumed {manaAmouna} mana."
+}
+```
+Now the parameter `manaAmount` will default to 5 if it's not specified. Now both of these usages are valid:
+```
+// You used a spell and it consumed 5 mana.
+useSpell()
+
+// You used a spell and it consumed 12 mana.
+useSpell(12)
+```
 
 ## Structs
+##### Info
+Structs allow you to define a variable type which holds multiple variables inside of it, such as a color or position.
+
 ##### Defining
-Structs allow you to define a variable type which holds multiple variables inside of it. Struct statements must be followed by a block. Every statement inside the block is treated like a `define` statement without the keyword. so `define int score` would be written as `int score`.
+Struct statements must be followed by a block. Every statement inside the block is treated like a `define` statement without the keyword. so `define int score` would be written as `int score`.
 ```
 struct color {
     int red
@@ -211,6 +235,7 @@ struct color {
     int blue
 }
 ```
+
 ##### Using
 This example using `color` is a definition of structures that can later be used to define variables. Using `define` `<struct: structure>` `<string: name>` will allow this. Accessing a field of the variable is as simple as postfixing it with `:fieldName`. For example, using the `color` struct in code could look like this:
 ```
@@ -220,5 +245,3 @@ team:green = 200
 team:blue = 55
 print "Your team color: {team}"
 ```
-##### Extra Functionality
-Print statements support the printing of structs as well, outputting the values of all fields automatically. Structs can be operated with too; if you add two together, their values will be individually operated on in bulk.
