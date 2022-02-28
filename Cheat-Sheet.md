@@ -42,6 +42,9 @@
 `<var: ___>` - Any user-defined variable. <br />
 > The var is just any reference to an existing variable that had been `define`d.
 
+`<jsonaccessor: ___>` - A special format that allows "accessing" values in a JSON file. <br />
+> The JSON surf format allows you to specify values from a JSON file and is exclusively used with the `$json` directive. The format is simply structured by separating the paths by either of the two delimiters: `,` or `/`. If you wanted to fetch the 3rd object under "names" you could do `"names/2"`. A couple other examples: `"gamemodes,ctf,hub_location"` `"gamemodes/bedwars/team_names/4"` etc. JSON is a very powerful tool for holding data that will be dynamically used at compile-time.
+
 ## Preprocessor
 The preprocessor allows you to manipulate and create many commands at compile-time with ease. Preprocessor variables work similarly to regular variables (scoreboards), but these can hold as many values as you want. Preprocessor variables are denoted by `$variableName` and will expand to whatever tokens they're set to. Preprocessor variables can additionally hold selectors and coordinates for future use. <br />
 ##### Variables <br />
@@ -72,6 +75,7 @@ The preprocessor allows you to manipulate and create many commands at compile-ti
 `$median` `<identifier: variable>` `<identifier: dst>` - Calculates and stores the middle value in dst.<br />
 `$mean` `<identifier: variable>` `<identifier: dst>` - Calculates and stores the average of all the values in dst. <br />
 `$get` `<identifier: variable>` `<int: i>` `<identifier: dst>` - Get a value at a certain index and store it in dst. <br />
+`$json` `<string: file>` `<identifier: dst>` `<jsonaccessor: path>` - Load value/set of values from a JSON file. <br />
 
 ##### Other <br />
 `$include` `<string: file>` - Include another MCC file. (kinda jank as of 1.0) <br />
