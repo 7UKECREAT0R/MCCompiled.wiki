@@ -43,33 +43,41 @@
 > The var is just any reference to an existing variable that had been `define`d.
 
 ## Preprocessor
-*Variables* <br />
-`$var` `<identifier: variable>` `<any: value>` - Set a preprocessor variable. <br />
+The preprocessor allows you to manipulate and create many commands at compile-time with ease. Preprocessor variables work similarly to regular variables (scoreboards), but these can hold as many values as you want. Preprocessor variables are denoted by `$variableName` and will expand to whatever tokens they're set to. Preprocessor variables can additionally hold selectors and coordinates for future use. <br />
+##### Variables <br />
+`$var` `<identifier: variable>` `<any: values...>` - Set a preprocessor variable. <br />
 `$inc` `<identifier: variable>` - Increment preprocessor variable. (Add 1) <br />
 `$dec` `<identifier: variable>` - Decrement preprocessor variable. (Subtract 1) <br />
-`$add` `<identifier: variable>` `<any: value>` - Add to preprocessor variable. <br />
-`$sub` `<identifier: variable>` `<any: value>` - Subtract from preprocessor variable. <br />
-`$mul` `<identifier: variable>` `<any: value>` - Multiply preprocessor variable. <br />
-`$div` `<identifier: variable>` `<any: value>` - Divide preprocessor variable. <br />
-`$mod` `<identifier: variable>` `<any: value>` - Modulo preprocessor variable. <br />
-`$pow` `<identifier: variable>` `<any: power>` - Raise preprocessor variable to a power. Note that powers <1 are not supported. <br />
+`$add` `<identifier: variable>` `<any: values...>` - Add to preprocessor variable. <br />
+`$sub` `<identifier: variable>` `<any: values...>` - Subtract from preprocessor variable. <br />
+`$mul` `<identifier: variable>` `<any: values...>` - Multiply preprocessor variable. <br />
+`$div` `<identifier: variable>` `<any: values...>` - Divide preprocessor variable. <br />
+`$mod` `<identifier: variable>` `<any: values...>` - Modulo preprocessor variable. <br />
+`$pow` `<identifier: variable>` `<any: powers...>` - Raise preprocessor variable to a power. Note that powers <1 are not supported. <br />
 `$swap` `<identifier: a, b>` - Swap the values of two preprocessor variables. <br />
 `$strfriendly` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to a user-friendly name (stored in dst). <br />
 `$strupper` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to all uppercase (stored in dst). <br />
 `$strlower` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to all lowercase (stored in dst). <br />
 
-*Logic* <br />
+##### Logic <br />
 `$repeat` `<int: amount>` - Repeat following block/statement x times. <br />
 `$repeat` `<int: amount>` `<identifier: i>` - Repeat following block/statement x times, holding the current iteration in a variable. <br />
 `$if` `<identifier: name>` `<operator: comparison>` `<any: other>` - Preprocessor if-statement. <br />
 `$else` - Preprocessor else-statement. <br />
 
-*Other* <br />
-`$include` `<string: file>` - Include another MCC file. <br />
+##### Arrays
+> NOTE: Array statements are intended for use on preprocessor variables that contain multiple values. <br />
+`$sum` `<identifier: variable>` `<identifier: dst>` - Calculates and stores the sum of the values in dst. <br />
+`$median` `<identifier: variable>` `<identifier: dst>` - Calculates and stores the middle value in dst. Averages the two middle values if even. <br />
+`$mean` `<identifier: variable>` `<identifier: dst>` - Calculates and stores the average of all the values in dst. <br />
+`$get` `<identifier: variable>` `<int: i>` `<identifier: dst>` - Get a value at a certain index and store it in dst. <br />
+
+##### Other <br />
+`$include` `<string: file>` - Include another MCC file. (kinda jank as of 1.0) <br />
 `$log` `<string: text>` - Log to the console. <br />
 
 ## Minecraft
-*Actions* <br />
+##### Actions <br />
 `mc` `<string: command>` - Append Minecraft command manually. <br />
 `select` `<selector: selector>` - Set the selection base for proceeding commands. <br />
 `select` `<string: name>` - Shorthand for @e[name="name"]. Optionally use the format `"name:type"` to set both at once.<br />
@@ -94,7 +102,7 @@
 `kill [selector: others]` - Kill the selected entities or optionally other entities. <br />
 `remove [selector: others]` - Immediately remove this entity or optionally other entities from the world. <br />
 
-*Textual* <br />
+##### Textual <br />
 `globalprint` `<fstring: text>` - Print a message in chat to the whole game. <br />
 `print` `<fstring: text>` - Print a message in chat to the selected entity/player. <br />
 `globaltitle` `times` `<int: in, stay, out>` - Set the timings, in ticks, for the next title appearance for all players. <br />
@@ -109,7 +117,7 @@
 `actionbar` `<fstring: text>` - Show an actionbar to the selected players. <br />
 `say` `<string: text>` - Have the selected entities send a message in chat. <br />
 
-*Variables* <br />
+##### Variables <br />
 `define` `<string: name>` - Define an integer variable. (default) <br />
 `define` `int` `<string: name>` - Define an integer variable. <br />
 `define` `decimal` `<int: precision>` `<string: name>` - Define a decimal variable with precision. <br />
@@ -119,7 +127,7 @@
 `init` `<var: variable>` - Initialize a variable to 0 if the selected entity doesn't have it set. <br />
 > Note that you can define and assign a variable at the same time. e.g., `define int mana = 20` <br />
 
-*Logic* <br />
+##### Logic <br />
 `if` `<var: name>` `<operator: comparison>` `<any: other>` - Variable if-statement. <br />
 `if` `block` `<pos: x, y, z>` `<string: block>` `[int: data]` - Check if a block exists at a position. <br />
 `if` `near` `<pos: x, y, z>` `<int: radius>` `[int: minRadius]` - Check for selected entities in spherical area. <br />
