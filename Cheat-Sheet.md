@@ -69,7 +69,7 @@ The preprocessor allows you to manipulate and create many commands at compile-ti
 > NOTE: Array statements are intended for use on preprocessor variables that contain multiple values. <br />
 
 `$sum` `<identifier: variable>` `<identifier: dst>` - Calculates and stores the sum of the values in dst. <br />
-`$median` `<identifier: variable>` `<identifier: dst>` - Calculates and stores the middle value in dst. Averages the two middle values if even. <br />
+`$median` `<identifier: variable>` `<identifier: dst>` - Calculates and stores the middle value in dst.<br />
 `$mean` `<identifier: variable>` `<identifier: dst>` - Calculates and stores the average of all the values in dst. <br />
 `$get` `<identifier: variable>` `<int: i>` `<identifier: dst>` - Get a value at a certain index and store it in dst. <br />
 
