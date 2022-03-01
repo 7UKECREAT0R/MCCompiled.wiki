@@ -146,6 +146,8 @@ There's also a set of built-in variables which are used by the compiler. You can
 `if` `block` `<pos: x, y, z>` `<string: block>` `[int: data]` - Check if a block exists at a position. <br />
 `if` `near` `<pos: x, y, z>` `<int: radius>` `[int: minRadius]` - Check for selected entities in spherical area. <br />
 `if` `inside` `<pos: x, y, z>` `<int: sizeX, sizeY, sizeZ>` - Check for selected entities in cubic area. <br />
+`if` `rotation` `x` `<int: min>` `<int: max>` - Check for the entity facing within a certain x angle. (up/down) <br />
+`if` `rotation` `y` `<int: min>` `<int: max>` - Check for the entity facing within a certain y angle. (left/right) <br />
 `if` `type` `<string: type>` - Check if the selected entity is of a type. <br />
 `if` `family` `<string: family>` - Check if the selected entity is in an entity family. e.g. "monster" <br />
 `if` `tag` `<string: tag>` - Check if the selected entity is tagged. <br />
