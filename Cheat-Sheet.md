@@ -164,6 +164,12 @@ Builders are used when commands take in more complex arguments or allow multiple
 >    `enchant:` `<enchantment: type>` `<int: level>` - This item should be enchanted. <br />
 >    `name:` `<string: name>` - This item should have a custom name. <br />
 >    `lore:` `<string: name>` - Add a line of lore. <br />
+If you have your item set to `written_book` or `book_and_quill`, you're able to use these options: <br />
+>    `title:` `<string: title>` - Set the title of the book. <br />
+>    `author:` `<string: author>` - Set the author of the book. <br />
+>    `page:` `<string: page>` - Add a page to the book. use `\n` to add a new line to the page. <br />
+If you're giving leather armor, you can dye it using: <br />
+>    `dye:` `<int: red>` `<int: green>` `<int: blue>` - Dye the armor by setting 0-255 on the red, green, and blue values. <br />
 
 ## Macros
 ##### Syntax
