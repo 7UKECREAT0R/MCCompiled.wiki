@@ -49,8 +49,8 @@
 The preprocessor allows you to manipulate and create many commands at compile-time with ease. Preprocessor variables work similarly to regular variables (scoreboards), but these can hold as many values as you want. Preprocessor variables are denoted by `$variableName` and will expand to whatever tokens they're set to. Preprocessor variables can additionally hold selectors and coordinates for future use. <br />
 ##### Variables <br />
 `$var` `<identifier: variable>` `<any: values...>` - Set a preprocessor variable. <br />
-`$inc` `<identifier: variable>` - Increment preprocessor variable. (Add 1) <br />
-`$dec` `<identifier: variable>` - Decrement preprocessor variable. (Subtract 1) <br />
+`$inc` `<identifier: variable>` - Increment all. (Add 1) <br />
+`$dec` `<identifier: variable>` - Decrement all. (Subtract 1) <br />
 `$add` `<identifier: variable>` `<any: values...>` - Add to preprocessor variable. <br />
 `$sub` `<identifier: variable>` `<any: values...>` - Subtract from preprocessor variable. <br />
 `$mul` `<identifier: variable>` `<any: values...>` - Multiply preprocessor variable. <br />
@@ -59,8 +59,8 @@ The preprocessor allows you to manipulate and create many commands at compile-ti
 `$pow` `<identifier: variable>` `<any: powers...>` - Raise preprocessor variable to a power. Note that powers <1 are not supported. <br />
 `$swap` `<identifier: a, b>` - Swap the values of two preprocessor variables. <br />
 `$strfriendly` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to a user-friendly name (stored in dst). <br />
-`$strupper` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to all uppercase (stored in dst). <br />
-`$strlower` `<identifier: variable>` `<identifier: dst>` - Convert the text of a variable to all lowercase (stored in dst). <br />
+`$strupper` `<identifier: variable>` `<identifier: dst>` - Convert the texts of a variable to all uppercase (stored in dst). <br />
+`$strlower` `<identifier: variable>` `<identifier: dst>` - Convert the texts of a variable to all lowercase (stored in dst). <br />
 
 ##### Logic <br />
 `$repeat` `<int: amount>` - Repeat following block/statement x times. <br />
@@ -81,6 +81,13 @@ The preprocessor allows you to manipulate and create many commands at compile-ti
 ##### Other <br />
 `$include` `<string: file>` - Include another MCC file. (kinda jank as of 1.0) <br />
 `$log` `<string: text>` - Log to the console. <br />
+
+##### Built-in Variables <br />
+There's also a set of built-in variables which are used by the compiler. You can read from and set these freely:
+`$minecraftversion` - The current Minecraft Version the compiler was built for.
+`$compilerversion` - The current compiler version.
+`$_true` - The text that `true` boolean variables will print to.
+`$_false` - The text that `false` boolean variables will print to.
 
 ## Minecraft
 ##### Actions <br />
