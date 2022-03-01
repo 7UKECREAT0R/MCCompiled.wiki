@@ -105,8 +105,9 @@ The preprocessor allows you to manipulate and create many commands at compile-ti
 `fill` `outline` `<string: block>` `<pos: x1, y1, z1, x2, y2, z2>` `[int: data]` - Fill just an outline with blocks. <br />
 `scatter` `<string: block>` `<int: percent>` `<pos: x1, y1, z1, x2, y2, z2>` `[string: seed]` - Scatter an area with blocks randomly. <br />
 `replace` `<string: src>` `[int: srcData]` `<pos: x1, y1, z1, x2, y2, z2>` `<string: dst>` `[int: dstData]` - Replace src blocks with dst in area. <br />
-`kill [selector: others]` - Kill the selected entities or optionally other entities. <br />
-`remove [selector: others]` - Immediately remove this entity or optionally other entities from the world. <br />
+`kill` `[selector: others]` - Kill the selected entities or optionally other entities. <br />
+`remove` `[selector: others]` - Immediately remove this entity or optionally other entities from the world. <br />
+`damage` `<int: amount>` `[damage cause]` `[selector: blame]` - Damage the selected entity, optionally "blaming" a different entity. <br />
 
 ##### Textual <br />
 `globalprint` `<fstring: text>` - Print a message in chat to the whole game. <br />
@@ -162,6 +163,7 @@ Builders are used when commands take in more complex arguments or allow multiple
 >    `candestroy:` `<string: block>` - This item can destroy a certain block in adventure mode. <br />
 >    `enchant:` `<enchantment: type>` `<int: level>` - This item should be enchanted. <br />
 >    `name:` `<string: name>` - This item should have a custom name. <br />
+>    `lore:` `<string: name>` - Add a line of lore. <br />
 
 ## Macros
 ##### Syntax
