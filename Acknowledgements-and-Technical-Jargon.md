@@ -11,7 +11,7 @@ Command Block Compiler - https://github.com/avere001/command-block-compiler Anot
 CBL - https://github.com/simon816/Command-Block-Assembly This is amazing work. C++ Style language with no command-like statements. <br />
 
 ## Straight to MC
-In my honest opinion, Minecraft Commands are high enough level such that there doesn't need to be IL, or any sort of assembly required for something like a MCFunction compiler. MCCompiled is immediately sent to commands without any in-between. The statements are built and process smartly enough that there isn't any demand for a lower-level language to do all the work. 
+In my honest opinion, Minecraft Commands are high enough level such that there doesn't need to be IL, or any sort of assembly required for something like a MCFunction compiler. MCCompiled is immediately sent to commands without any in-between. The statements are built and processed smartly enough that there isn't any demand for a lower-level language to do all the work. 
 
 ## Stepping into Behaviors
 I've also recently started using behavior packs. They're fun and very powerful to work with on Bedrock Edition, and I'm looking to integrate them into MCCompiled eventually in the future. There's already MCStructure generation present, but not actual behaviors.
