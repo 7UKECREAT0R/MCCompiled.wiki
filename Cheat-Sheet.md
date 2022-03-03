@@ -1,4 +1,6 @@
-# Complete Statement Cheat Sheet
+
+![wiki-cs](https://user-images.githubusercontent.com/43343249/156668840-083be21a-3f9c-4a4c-af59-e6d6dcf7ee29.png)
+
 ## Argument Types
 `<any: ___>` - Anything goes. <br />
 > The any type is usually context aware and has common sense limits, however it is intended to be a wildcard. 
