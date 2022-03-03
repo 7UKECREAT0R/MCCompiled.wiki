@@ -142,6 +142,7 @@ There's also a set of built-in variables which are used by the compiler. You can
 > Note that you can define and assign a variable at the same time. e.g., `define int mana = 20` <br />
 
 ##### Logic <br />
+`if` `<var: boolean>` - Check if a boolean variable is true. Can be inverted using "not". <br />
 `if` `<var: name>` `<operator: comparison>` `<any: other>` - Variable if-statement. <br />
 `if` `block` `<pos: x, y, z>` `<string: block>` `[int: data]` - Check if a block exists at a position. <br />
 `if` `near` `<pos: x, y, z>` `<int: radius>` `[int: minRadius]` - Check for selected entities in spherical area. <br />
