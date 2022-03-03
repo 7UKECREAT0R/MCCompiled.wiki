@@ -1,3 +1,6 @@
+
+![wiki-home](https://user-images.githubusercontent.com/43343249/156669164-a4d54779-3525-465a-99d0-319a34a77282.png)
+
 ## Guides
 To learn how to use MCCompiled, check out the "getting started" page where you can be up and running in minutes: <br />
 - [1. Getting Started](https://github.com/7UKECREAT0R/MCCompiled/wiki/1.-Getting-Started)
