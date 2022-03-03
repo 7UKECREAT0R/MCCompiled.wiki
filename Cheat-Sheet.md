@@ -116,7 +116,10 @@ There's also a set of built-in variables which are used by the compiler. You can
 `remove` `[selector: others]` - Immediately remove this entity or optionally other entities from the world. <br />
 `damage` `<int: amount>` `[damage cause]` `[selector: blame]` - Damage the selected entity, optionally "blaming" a different entity. <br />
 
-##### Textual <br />
+##### Misc
+`halt` - Halts execution of the function and all parent functions immediately. <br />
+
+##### Textual
 `globalprint` `<fstring: text>` - Print a message in chat to the whole game. <br />
 `print` `<fstring: text>` - Print a message in chat to the selected entity/player. <br />
 `globaltitle` `times` `<int: in, stay, out>` - Set the timings, in ticks, for the next title appearance for all players. <br />
@@ -160,7 +163,6 @@ There's also a set of built-in variables which are used by the compiler. You can
 `if` `not` `...` - Invert any of the above if-statements. <br />
 `if` `...` & `...` - Adds extra conditions as long as you keep adding & <br />
 `else` - Else-statement. Checks the inverse of the last if-statement. <br />
-`halt` - Halts execution of the function and all parent functions immediately. <br />
 
 ## Builders
 Builders are used when commands take in more complex arguments or allow multiple types of the same argument. The statement begins with traditional required and optional arguments; after that, you can begin adding the builder values. <br />
