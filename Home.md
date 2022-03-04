@@ -11,7 +11,8 @@ After that, use the guides to learn all about the language: <br />
 - [4. Functions](https://github.com/7UKECREAT0R/MCCompiled/wiki/4.-Functions)
 - [5. The Preprocessor](https://github.com/7UKECREAT0R/MCCompiled/wiki/5.-The-Preprocessor)
 - [6. Structs](https://github.com/7UKECREAT0R/MCCompiled/wiki/6.-Structs)
-- [7. Generators](https://github.com/7UKECREAT0R/MCCompiled/wiki/5.-Generators)
+- [7. Generators](https://github.com/7UKECREAT0R/MCCompiled/wiki/7.-Generators)
+- [8. Compiler Options](https://github.com/7UKECREAT0R/MCCompiled/wiki/8.-Compiler-Options)
 
 ## Cheat Sheet
 If you know a lot about programming already, check out the [Cheat Sheet](https://github.com/7UKECREAT0R/MCCompiled/wiki/Cheat-Sheet) page for every detail of the language at a glance. The guides are still worth looking at, but the cheat sheet is an excellent reference to have open.
