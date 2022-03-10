@@ -170,7 +170,7 @@ There are also additional modifiers which cannot be inverted but change how the 
 `if` `offset` `<pos: x, y, z>` - Offsets where the command(s) will be run in relation to each entity. Defaults to ~ ~ ~<br />
 
 
-## Builders (deprecated in 1.02)
+## Builders (deprecating in 1.02)
 Builders are used when commands take in more complex arguments or allow multiple types of the same argument. The statement begins with traditional required and optional arguments; after that, you can begin adding the builder values. <br />
 
 `give` `<string: item>` `[int: amount]` `[int: data]` - Give the selected player an item. <br />
