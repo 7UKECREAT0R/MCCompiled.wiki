@@ -161,10 +161,14 @@ There's also a set of built-in variables which are used by the compiler. You can
 `if` `mode` `<int: mode>` - Check if the selected player is in a certain gamemode using an integer instead. <br />
 `if` `level` `<int: min>` `[int: max]` - Check if the selected player is within a certain level range. <br />
 `if` `name` `<string: name>` - Check for selected entities that have a certain name. Both players and nametagged entities work. <br />
-`if` `limit` `<int: amount>` - If you have multiple entities selected, limit the selection count. <br />
 `if` `not` `...` - Invert any of the above if-statements. <br />
-`if` `...` `&&` `...` - Adds extra required conditions as long as you keep adding &&.<br />
-`else` - Else-statement. Checks the inverse of the last if-statement. <br />
+`if` `...` `&` `...` - Adds extra required conditions as long as you keep adding &. <br />
+`else` - Else-statement. Checks the inverse of the last if-statement.
+
+There are also additional modifiers which cannot be inverted but change how the statement evaluates. <br />
+`if` `limit` `<int: amount>` - Limits the number of entities which the command(s) will be run on. <br />
+`if` `offset` `<pos: x, y, z>` - Offsets where the command(s) will be run in relation to each entity. Defaults to ~ ~ ~<br />
+
 
 ## Builders (deprecated in 1.02)
 Builders are used when commands take in more complex arguments or allow multiple types of the same argument. The statement begins with traditional required and optional arguments; after that, you can begin adding the builder values. <br />
