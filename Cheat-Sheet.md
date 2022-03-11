@@ -77,6 +77,7 @@ The preprocessor allows you to manipulate and create many commands at compile-ti
 `$sum` `<identifier: variable>` `<identifier: dst>` - Calculates and stores the sum of the values in dst. <br />
 `$median` `<identifier: variable>` `<identifier: dst>` - Calculates and stores the middle value in dst.<br />
 `$mean` `<identifier: variable>` `<identifier: dst>` - Calculates and stores the average of all the values in dst. <br />
+`$iterate` `<identifier: variable>` `<identifier: current>` - Runs the following statement/block over each item in the array. <br />
 `$get` `<identifier: variable>` `<int: i>` `<identifier: dst>` - Get a value at a certain index and store it in dst. <br />
 `$json` `<string: file>` `<identifier: dst>` `<jsonaccessor: path>` - Load value/set of values from a JSON file. <br />
 
