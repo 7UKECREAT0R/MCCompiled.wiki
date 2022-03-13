@@ -1,7 +1,9 @@
 This page will be all about technical information and extra stuff I want to talk about.
 
 ## Other Projects
-> MCCompiled is the *only programming language for Minecraft Bedrock Edition.* There will never be Java Edition support.
+> MCCompiled is the only open-source programming language for Minecraft Bedrock Edition. There will never be Java Edition support.
+
+The existing standard compiler is [CommandLang](https://mcdevkit.com/) on the mcdevkit website. It is paid and closed source, but still an excellent language with pretty neat features. It doesn't really put focus into ease of use, but the feature-set is what makes CommandLang a pretty sweet tool.
 
 There's a plethora of other Minecraft Command Compilers out there FOR Java Edition, and they all have their own quirks and features that make them each individually viable! The problem is that most of the time, these languages feel unnecessarily hard or tiresome and don't give out enough features to make them worthwhile using. They're still all **great** languages and if you use Java Edition but still want to use a command compiler, you should totally give them a try: <br /><br />
 MCScript - https://mcscript.stevertus.com/ If you're looking for a solid standalone language for just commands. <br />
