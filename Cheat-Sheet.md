@@ -144,7 +144,7 @@ There's also a set of built-in variables which are used by the compiler. You can
 `define` `bool` `<string: name>` - Define a boolean variable. <br />
 `define` `time` `<string: name>` - Define an int variable which fstring's to a MM:SS representation. <br />
 `define` `<struct: structure>` `<string: name>` - Define a variable from a struct. <br />
-`init` `<var: variable>` - Initialize a variable to 0 if the selected entity doesn't have it set. <br />
+`init` `<var: variables...>` - Initialize variable(s) to 0 if the selected entity doesn't have it set. <br />
 > Note that you can define and assign a variable at the same time. e.g., `define int mana = 20` <br />
 
 ##### Logic <br />
