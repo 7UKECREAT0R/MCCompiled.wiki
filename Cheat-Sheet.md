@@ -26,11 +26,11 @@
 `<operator: ___>` - Any comparison operator: <, <=, ==, !=, >=, or >. <br />
 > The operator is simply a comparison operator and can be any of the above options. It is used to compare two objects with each other.
 
-`<selector: ___>` - Any target selector. <br />
-> The selector can be any vanilla Minecraft target selector. Selectors start with either @a, @s, @e, or @p. You can optionally provide extra inputs to the selector by using [] after it, same as vanilla Minecraft. e.g. @e[type=Zombie,name="Gerald",c=2]
+`<selector: ___>` - Any target selector, or a managed entity. <br />
+> The selector can be any vanilla Minecraft target selector. Selectors start with either @a, @s, @e, or @p. You can optionally provide extra inputs to the selector by using [] after it, same as vanilla Minecraft. e.g. @e[type=Zombie,name="Gerald",c=2]. Selectors can also be the names of any *managed entities* such as nulls.
 
 `<direction: ___>` - A local direction relative to an entity. <br />
-> The direction is exclusively used with the `move` command to act as shorthand for `^a ^b ^c`. Valid options include up, down, left, right, forward, or backward.
+> The direction is exclusively used with the `move` command to act as shorthand for `^a ^b ^c`. Valid options include `up`, `down`, `left`, `right`, `forward`, or `backward`.
 
 `<gamemode: ___>` - Any player game-mode. <br />
 > The game-mode is simply an identifier for a particular game-mode. Valid options include adventure, creative, or survival.
@@ -118,6 +118,13 @@ There's also a set of built-in variables which are used by the compiler. You can
 `kill` `[selector: others]` - Kill the selected entities or optionally other entities. <br />
 `remove` `[selector: others]` - Immediately remove this entity or optionally other entities from the world. <br />
 `damage` `<int: amount>` `[damage cause]` `[selector: blame]` - Damage the selected entity, optionally "blaming" a different entity. <br />
+`damage` `<int: amount>` `[damage cause]` `[pos: x, y, z]` - Damage the selected entity, knocking away from a specific location.
+
+##### Nulls
+`null` `create` `<string: name>` `<pos: x, y, z>` `[pos: yRot, xRot]` - Create a null at the specified position. <br />
+`null` `remove` `<string: name>` - Remove a null by name. <br />
+`null` `remove` `all` - Remove all nulls in the dimension. <br />
+`null` `select` `<string: name>` - Select a null by name.
 
 ##### Misc
 `halt` - Halts execution of the function and all parent functions immediately. <br />
@@ -171,7 +178,7 @@ There are also additional modifiers which cannot be inverted but change how the 
 `if` `offset` `<pos: x, y, z>` - Offsets where the command(s) will be run in relation to each entity. Defaults to ~ ~ ~<br />
 
 
-## Builders (deprecating in 1.02)
+## Builders
 Builders are used when commands take in more complex arguments or allow multiple types of the same argument. The statement begins with traditional required and optional arguments; after that, you can begin adding the builder values. <br />
 
 `give` `<string: item>` `[int: amount]` `[int: data]` - Give the selected player an item. <br />
