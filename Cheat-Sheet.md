@@ -123,7 +123,7 @@ There's also a set of built-in variables which are used by the compiler. You can
 ##### Nulls
 `null` `create` `<string: name>` `<pos: x, y, z>` `[pos: yRot, xRot]` - Create a null at the specified position. <br />
 `null` `remove` `<string: name>` - Remove a null by name. <br />
-`null` `remove` `all` - Remove all nulls in the dimension. <br />
+`null` `removeall` - Remove all nulls in the dimension. <br />
 `null` `select` `<string: name>` - Select a null by name.
 
 ##### Misc
