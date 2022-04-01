@@ -170,7 +170,7 @@ There's also a set of built-in variables which are used by the compiler. You can
 `if` `level` `<int: min>` `[int: max]` - Check if the selected player is within a certain level range. <br />
 `if` `name` `<string: name>` - Check for selected entities that have a certain name. Both players and nametagged entities work. <br />
 `if` `any` `<selector: entity>` - Run as the selected entity(s) if any entities are found that match the selector. <br />
-`if` `count` `<selector: entities>` `<any: min>` `[any: max]` - Run as the selected entity(s) if the number of entities found is in a range.<br />
+`if` `count` `<selector: entities>` `<int: min>` `[int: max]` - Run as the selected entity(s) if the number of entities found is in a range.<br />
 `if` `not` `...` - Invert any of the above if-statements. <br />
 `if` `...` `&` `...` - Adds extra required conditions as long as you keep adding &. <br />
 `else` - Else-statement. Checks the inverse of the last if-statement.
