@@ -27,7 +27,7 @@
 > The operator is simply a comparison operator and can be any of the above options. It is used to compare two objects with each other.
 
 `<selector: ___>` - Any target selector, or a managed entity. <br />
-> The selector can be any vanilla Minecraft target selector. Selectors start with either @a, @s, @e, or @p. You can optionally provide extra inputs to the selector by using [] after it, same as vanilla Minecraft. e.g. @e[type=Zombie,name="Gerald",c=2]. Selectors can also be the names of any *managed entities* such as nulls.
+> The selector can be any vanilla Minecraft target selector. Selectors start with either @a, @s, @e, or @p. You can optionally provide extra inputs to the selector by using [] after it, same as vanilla Minecraft. e.g. @e[type=Zombie,name="Gerald",c=2]. Selectors can also be the names of any *managed entities* such as nulls. If a string is given, the string can be in the format `name`, `name:type`, or `:type` to be shorthand for a selector.
 
 `<direction: ___>` - A local direction relative to an entity. <br />
 > The direction is exclusively used with the `move` command to act as shorthand for `^a ^b ^c`. Valid options include `up`, `down`, `left`, `right`, `forward`, or `backward`.
@@ -96,7 +96,6 @@ There's also a set of built-in variables which are used by the compiler. You can
 ##### Actions <br />
 `mc` `<string: command>` - Append Minecraft command manually. <br />
 `select` `<selector: selector>` - Set the selection base for proceeding commands. <br />
-`select` `<string: name>` - Shorthand for @e[name="name"]. Optionally use the format `"name:type"` to set both at once.<br />
 `tp` `<pos: x, y, z>` `[pos: ry, rx]` - Teleport the selected entities to a position; optionally with rotation.<br />
 `tp` `<selector: other>` - Teleport selected entities to another entity. <br />
 `tphere` `<selector: entity>` `[pos: offsetX, offsetY, offsetZ]`- Teleport entities to the selected entity, optionally offset. <br />
