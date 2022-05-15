@@ -20,6 +20,9 @@
 `<number: ___>` - Any decimal or integral value. <br />
 > The number can be any number, positive or negative, that fits inside a 32-bit floating point number. The same time-letter rules apply as the integer.
 
+`<range: ___>` - A range of values. <br />
+> Specifies an inclusive range of integers that can be inverted or be uncapped. Exactly the same as the regular Minecraft range argument. e.g. 3..999, 0..10, 50..100, !1, !9..100, !..3
+
 `<pos: ___>` - A location in the world that can be either direct or relative.<br />
 > Otherwise known as coord, this can be any number similarly to the two types above. Additionally, the coord can start with ~ or ^ to be relative coordinates. This type is the closest to regular Minecraft coordinates. e.g., 2, -999, ~10, ^58, ~-5.5
 
@@ -121,6 +124,7 @@ There's also a set of built-in variables which are used by the compiler. You can
 
 ##### Nulls
 `null` `create` `<string: name>` `<pos: x, y, z>` `[pos: yRot, xRot]` - Create a null at the specified position. <br />
+`null` `single` `<string: name>` `<pos: x, y, z>` `[pos: yRot, xRot]` - Create a null, only allowing one with that name.<br />
 `null` `remove` `<string: name>` - Remove a null by name. <br />
 `null` `removeall` - Remove all nulls in the dimension. <br />
 `null` `select` `<string: name>` - Select a null by name.
