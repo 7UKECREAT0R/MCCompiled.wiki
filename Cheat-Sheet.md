@@ -87,6 +87,7 @@ The preprocessor allows you to manipulate and create many commands at compile-ti
 ##### Other <br />
 `$include` `<string: file>` - Include another MCC file. (kinda jank as of 1.0) <br />
 `$log` `<string: text>` - Log to the console. <br />
+`feature` `<feature>` - Enable a feature. See the wiki page on Features.
 
 ##### Built-in Variables <br />
 There's also a set of built-in variables which are used by the compiler. You can read from and set these freely: <br />
