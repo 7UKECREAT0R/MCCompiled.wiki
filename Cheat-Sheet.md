@@ -100,6 +100,8 @@ There's also a set of built-in variables which are used by the compiler. You can
 ##### Actions <br />
 `mc` `<string: command>` - Append Minecraft command manually. <br />
 `select` `<selector: selector>` - Set the selection base for proceeding commands. <br />
+`select` `<selector: selector>` `{}` - If block is right after select, only the code in the block will have that selection. <br />
+`limit` `[int: amount]` - Limit the number of entities which are targeted. If amount is left empty, it will be reset.
 `tp` `<pos: x, y, z>` `[pos: ry, rx]` - Teleport the selected entities to a position; optionally with rotation.<br />
 `tp` `<selector: other>` - Teleport selected entities to another entity. <br />
 `tphere` `<selector: entity>` `[pos: offsetX, offsetY, offsetZ]`- Teleport entities to the selected entity, optionally offset. <br />
@@ -175,14 +177,15 @@ There's also a set of built-in variables which are used by the compiler. You can
 `if` `name` `<string: name>` - Check for selected entities that have a certain name. Both players and nametagged entities work. <br />
 `if` `any` `<selector: entity>` - Run as the selected entity(s) if any entities are found that match the selector. <br />
 `if` `count` `<selector: entities>` `<int: min>` `[int: max]` - Run as the selected entity(s) if the number of entities found is in a range.<br />
+`if` `item` `[range: quantity]` `<string: item>` `[itemslot: location]` `[int: slot]` `[int: data]` - Check if selected entity has an item.<br />
+`if` `holding` `[range: quantity]` `<string: item>` `[int: data]` - Check if selected entity is holding an item.
+
 `if` `not` `...` - Invert any of the above if-statements. <br />
 `if` `...` `&` `...` - Adds extra required conditions as long as you keep adding &. <br />
 `else` - Else-statement. Checks the inverse of the last if-statement.
 
 There are also additional modifiers which cannot be inverted but change how the statement evaluates. <br />
-`if` `limit` `<int: amount>` - Limits the number of entities which the command(s) will be run on. <br />
 `if` `offset` `<pos: x, y, z>` - Offsets where the command(s) will be run in relation to each entity. Defaults to ~ ~ ~<br />
-
 
 ## Builders
 Builders are used when commands take in more complex arguments or allow multiple types of the same argument. The statement begins with traditional required and optional arguments; after that, you can begin adding the builder values. <br />
