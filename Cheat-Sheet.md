@@ -1,6 +1,22 @@
 
 ![wiki-cs](https://user-images.githubusercontent.com/43343249/156668840-083be21a-3f9c-4a4c-af59-e6d6dcf7ee29.png)
 
+## Concepts
+##### Comments
+`// <text>` - Line comment. Must be at the start of the line and extends to the very end. <br />
+`/* <text> */` - Multiline comment. Only ends when specified, not at the end of the line.
+
+##### Code Block
+Starts and ends with brackets, holding code inside:
+```js
+...
+{
+    // inside code block
+}
+```
+
+
+
 ## Argument Types
 `<any: ___>` - Anything goes. <br />
 > The any type is usually context aware and has common sense limits, however it is intended to be a wildcard. 
@@ -124,6 +140,9 @@ There's also a set of built-in variables which are used by the compiler. You can
 `remove` `[selector: others]` - Immediately remove this entity or optionally other entities from the world. <br />
 `damage` `<int: amount>` `[damage cause]` `[selector: blame]` - Damage the selected entity, optionally "blaming" a different entity. <br />
 `damage` `<int: amount>` `[damage cause]` `[pos: x, y, z]` - Damage the selected entity, knocking away from a specific location.
+`tag ` `add` `<string: name>` - Tag the selected entity.
+`tag ` `remove` `<string: name>` - Remove a tag from selected entity.
+`tag ` `single` `<string: name>` - Set a 'singleton' tag on the selected entity. Will automatically remove tag from all other entities.
 
 ##### Nulls
 `null` `create` `<string: name>` `<pos: x, y, z>` `[pos: yRot, xRot]` - Create a null at the specified position. <br />
@@ -211,7 +230,7 @@ If you're giving leather armor, you can dye it using: <br />
 `$macro` `<identifier: name>` `<any: args...>` <br />
 ##### Defining
 Macros allow you to define a set of commands that can be "pasted" anywhere. Its arguments are passed as preprocessor variables. This is treated as either a definition or a call depending on if there's a block following it. Macro definition example shown here:
-```
+```js
 $macro wall size {
     fill bricks ~ ~ ~ ~+$size ~+$size ~
     print "Spawned Brick Wall!"
@@ -219,7 +238,7 @@ $macro wall size {
 ```
 ##### Calling
 Calling this macro will create a 20x20 brick wall:
-```
+```js
 $macro wall 20
 ```
 
@@ -233,7 +252,7 @@ Functions are almost exactly the same as in any other language. You can define a
 
 ##### Defining
 Defining a function is as simple as starting with `function <identifier: name> <parameters>`. When defining function parameters, use the same format as defining variables. An example of how to construct three different functions is shown here:
-```
+```js
 // Teleports the player to heaven literally
 function heaven {
     tp ~ ~100 ~
@@ -255,7 +274,7 @@ function min int x int y {
 ```
 ##### Calling
 To call a function, just type the name and its parameters, if any. Parameters are separated by spaces.
-```
+```js
 heaven()
 square(7)
 min(20 7)
@@ -264,14 +283,14 @@ min(20 7)
 
 ##### Defaults
 Functions can also have default parameters that are considered "optional" to pass in. If you don't pass in that specific parameter, it will be set to the default value instead. To define a default parameter, postfix it with the assignment syntax. An example of a default parameter in a function is shown here:
-```
+```js
 function useSpell int manaAmount = 5 {
     mana -= manaAmount
     print "You used a spell and it consumed {manaAmouna} mana."
 }
 ```
 Now the parameter `manaAmount` will default to 5 if it's not specified. Now both of these usages are valid:
-```
+```js
 // You used a spell and it consumed 5 mana.
 useSpell()
 
@@ -285,7 +304,7 @@ Structs allow you to define a variable type which holds multiple variables insid
 
 ##### Defining
 Struct statements must be followed by a block. Every statement inside the block is treated like a `define` statement without the keyword. so `define int score` would be written as `int score`.
-```
+```cs
 struct color {
     int red
     int green
@@ -295,7 +314,7 @@ struct color {
 
 ##### Using
 This example using `color` is a definition of structures that can later be used to define variables. Using `define` `<struct: structure>` `<string: name>` will allow this. Accessing a field of the variable is as simple as postfixing it with `:fieldName`. For example, using the `color` struct in code could look like this:
-```
+```cs
 define color team
 team:red = 30
 team:green = 200
