@@ -145,11 +145,11 @@ There's also a set of built-in variables which are used by the compiler. You can
 `tag ` `single` `<string: name>` - Set a 'singleton' tag on the selected entity. Will automatically remove tag from all other entities.
 
 ##### Nulls
-`null` `create` `<string: name>` `<pos: x, y, z>` `[pos: yRot, xRot]` - Create a null at the specified position. <br />
-`null` `single` `<string: name>` `<pos: x, y, z>` `[pos: yRot, xRot]` - Create a null, only allowing one with that name.<br />
+`null` `create` `<string: name>` `[string: class]` `[pos: x, y, z]` `[pos: yRot, xRot]` - Create a null at the specified position. <br />
+`null` `single` `<string: name>` `[string: class]` `[pos: x, y, z]` `[pos: yRot, xRot]` - Create a null, only allowing one with that name. <br />
 `null` `remove` `<string: name>` - Remove a null by name. <br />
 `null` `removeall` - Remove all nulls in the dimension. <br />
-`null` `select` `<string: name>` - Select a null by name.
+> NOTE: Null classes work similarly to tags and can be selected through if-statements.
 
 ##### Misc
 `halt` - Halts execution of the function and all parent functions immediately. <br />
