@@ -145,8 +145,8 @@ There's also a set of built-in variables which are used by the compiler. You can
 `tag ` `single` `<string: name>` - Set a 'singleton' tag on the selected entity. Will automatically remove tag from all other entities.
 
 ##### Nulls
-`null` `create` `<string: name>` `[string: class]` `[pos: x, y, z]` `[pos: yRot, xRot]` - Create a null at the specified position. <br />
-`null` `single` `<string: name>` `[string: class]` `[pos: x, y, z]` `[pos: yRot, xRot]` - Create a null, only allowing one with that name. <br />
+`null` `create` `<string: name>` `[string: class]` `[pos: x, y, z]` - Create a null at the specified position. <br />
+`null` `single` `<string: name>` `[string: class]` `[pos: x, y, z]` - Create a null, only allowing one with that name. <br />
 `null` `remove` `<string: name>` - Remove a null by name. <br />
 `null` `removeall` - Remove all nulls in the dimension. <br />
 > NOTE: Null classes work similarly to tags and can be selected through if-statements.
@@ -198,6 +198,7 @@ There's also a set of built-in variables which are used by the compiler. You can
 `if` `count` `<selector: entities>` `<int: min>` `[int: max]` - Run as the selected entity(s) if the number of entities found is in a range.<br />
 `if` `item` `[range: quantity]` `<string: item>` `[itemslot: location]` `[int: slot]` `[int: data]` - Check if selected entity has an item.<br />
 `if` `holding` `[range: quantity]` `<string: item>` `[int: data]` - Check if selected entity is holding an item.
+`if` `null` `[string: class]` - Check for selected entities being a null; optionally testing for the null's class.
 
 `if` `not` `...` - Invert any of the above if-statements. <br />
 `if` `...` `&` `...` - Adds extra required conditions as long as you keep adding &. <br />
