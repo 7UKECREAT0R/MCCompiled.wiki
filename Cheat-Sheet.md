@@ -15,8 +15,6 @@ Starts and ends with brackets, holding code inside:
 }
 ```
 
-
-
 ## Argument Types
 `<any: ___>` - Anything goes. <br />
 > The any type is usually context aware and has common sense limits, however it is intended to be a wildcard. 
@@ -140,10 +138,10 @@ There's also a set of built-in variables which are used by the compiler. You can
 `kill` `[selector: others]` - Kill the selected entities or optionally other entities. <br />
 `remove` `[selector: others]` - Immediately remove this entity or optionally other entities from the world. <br />
 `damage` `<int: amount>` `[damage cause]` `[selector: blame]` - Damage the selected entity, optionally "blaming" a different entity. <br />
-`damage` `<int: amount>` `[damage cause]` `[pos: x, y, z]` - Damage the selected entity, knocking away from a specific location.
-`tag ` `add` `<string: name>` - Tag the selected entity.
-`tag ` `remove` `<string: name>` - Remove a tag from selected entity.
-`tag ` `single` `<string: name>` - Set a 'singleton' tag on the selected entity. Will automatically remove tag from all other entities.
+`damage` `<int: amount>` `[damage cause]` `[pos: x, y, z]` - Damage the selected entity, knocking away from a specific location. <br />
+`tag` `add` `<string: name>` - Tag the selected entity. <br />
+`tag` `remove` `<string: name>` - Remove a tag from selected entity. <br />
+`tag` `single` `<string: name>` - Set a 'singleton' tag on the selected entity. Will automatically remove tag from all other entities.
 
 ##### Nulls
 `null` `create` `<string: name>` `[string: class]` `[pos: x, y, z]` - Create a null at the specified position. <br />
