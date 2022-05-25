@@ -109,6 +109,7 @@ The preprocessor allows you to manipulate and create many commands at compile-ti
 There's also a set of built-in variables which are used by the compiler. You can read from and set these freely: <br />
 `$minecraftversion` - The current Minecraft Version the compiler was built for. <br />
 `$compilerversion` - The current compiler version. <br />
+`$null` - If the null feature is enabled, this is the identifier of the null entity. <br />
 `$_true` - The text that `true` boolean variables will print to. <br />
 `$_false` - The text that `false` boolean variables will print to. <br />
 
@@ -147,8 +148,9 @@ There's also a set of built-in variables which are used by the compiler. You can
 ##### Nulls
 `null` `create` `<string: name>` `[string: class]` `[pos: x, y, z]` - Create a null at the specified position. <br />
 `null` `single` `<string: name>` `[string: class]` `[pos: x, y, z]` - Create a null, only allowing one with that name. <br />
-`null` `remove` `<string: name>` - Remove a null by name. <br />
-`null` `removeall` - Remove all nulls in the dimension. <br />
+`null` `remove` - Remove the selected null. <br />
+`null` `class` `<string: class>` - Set the selected null(s) class. <br />
+`null` `class` `remove` - Remove class from the selected null(s).
 > NOTE: Null classes work similarly to tags and can be selected through if-statements.
 
 ##### Misc
