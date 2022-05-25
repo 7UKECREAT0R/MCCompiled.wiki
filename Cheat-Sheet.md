@@ -200,8 +200,12 @@ There's also a set of built-in variables which are used by the compiler. You can
 `if` `count` `<selector: entities>` `<int: min>` `[int: max]` - Run as the selected entity(s) if the number of entities found is in a range.<br />
 `if` `item` `[range: quantity]` `<string: item>` `[itemslot: location]` `[int: slot]` `[int: data]` - Check if selected entity has an item.<br />
 `if` `holding` `[range: quantity]` `<string: item>` `[int: data]` - Check if selected entity is holding an item.
-`if` `null` `[string: class]` - Check for selected entities being a null; optionally testing for the null's class.
 
+Special if statements for testing null entities: <br />
+`if` `null` `[string: name]` - Check for selected entities being a null; optionally testing for the null's name. <br />
+`if` `class` `<string: class>` - Check for the selected nulls having a specific class.
+
+If-statement modifiers: <br />
 `if` `not` `...` - Invert any of the above if-statements. <br />
 `if` `...` `&` `...` - Adds extra required conditions as long as you keep adding &. <br />
 `else` - Else-statement. Checks the inverse of the last if-statement.
