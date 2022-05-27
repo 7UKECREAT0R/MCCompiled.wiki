@@ -185,8 +185,12 @@ There's also a set of built-in variables which are used by the compiler. You can
 `if` `block` `<pos: x, y, z>` `<string: block>` `[int: data]` - Check if a block exists at a position. <br />
 `if` `near` `<pos: x, y, z>` `<int: radius>` `[int: minRadius]` - Check for selected entities in spherical area. <br />
 `if` `inside` `<pos: x, y, z>` `<int: sizeX, sizeY, sizeZ>` - Check for selected entities in cubic area. <br />
-`if` `rotation` `x` `<int: min>` `<int: max>` - Check for the entity facing within a certain x angle. (up/down) <br />
-`if` `rotation` `y` `<int: min>` `<int: max>` - Check for the entity facing within a certain y angle. (left/right) <br />
+`if` `position` `<pos: x, y, z>` - Check for selected entities at specific position. <br />
+`if` `position` `x` `<operator: comparison>` `<number: value>` - Compare the selected entity's x position. <br />
+`if` `position` `y` `<operator: comparison>` `<number: value>` - Compare the selected entity's y position. <br />
+`if` `position` `z` `<operator: comparison>` `<number: value>` - Compare the selected entity's z position. <br />
+`if` `rotation` `x` `<operator: comparison>` `<number: value>` - Compare the selected entity's up/down rotation. <br />
+`if` `rotation` `y` `<operator: comparison>` `<number: value>` - Compare the selected entity's left/right rotation. <br />
 `if` `type` `<string: type>` - Check if the selected entity is of a type. <br />
 `if` `family` `<string: family>` - Check if the selected entity is in an entity family. e.g. "monster" <br />
 `if` `tag` `<string: tag>` - Check if the selected entity is tagged. <br />
