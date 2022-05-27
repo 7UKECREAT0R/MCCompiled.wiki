@@ -196,10 +196,10 @@ There's also a set of built-in variables which are used by the compiler. You can
 `if` `tag` `<string: tag>` - Check if the selected entity is tagged. <br />
 `if` `mode` `<gamemode: mode>` - Check if the selected player is in a certain gamemode. <br />
 `if` `mode` `<int: mode>` - Check if the selected player is in a certain gamemode using an integer instead. <br />
-`if` `level` `<int: min>` `[int: max]` - Check if the selected player is within a certain level range. <br />
+`if` `level` `<operator: comparison>` `<int: level>` - Compare the selected player(s) level. <br />
 `if` `name` `<string: name>` - Check for selected entities that have a certain name. Both players and nametagged entities work. <br />
 `if` `any` `<selector: entity>` - Run as the selected entity(s) if any entities are found that match the selector. <br />
-`if` `count` `<selector: entities>` `<operator: comparison>` `<number: value>` - Compare the number of matched entities from a selector. <br />
+`if` `count` `<selector: entities>` `<operator: comparison>` `<int: value>` - Compare the number of matched entities from a selector. <br />
 `if` `item` `[range: quantity]` `<string: item>` `[itemslot: location]` `[int: slot]` `[int: data]` - Check if selected entity has an item.<br />
 `if` `holding` `[range: quantity]` `<string: item>` `[int: data]` - Check if selected entity is holding an item.
 
