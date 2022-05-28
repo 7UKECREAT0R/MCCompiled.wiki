@@ -183,7 +183,7 @@ There's also a set of built-in variables which are used by the compiler. You can
 `if` `<var: boolean>` - Check if a boolean variable is true. Can be inverted using "not". <br />
 `if` `<var: name>` `<operator: comparison>` `<any: other>` - Variable if-statement. <br />
 `if` `block` `<pos: x, y, z>` `<string: block>` `[int: data]` - Check if a block exists at a position. <br />
-`if` `near` `<pos: x, y, z>` `<int: radius>` `[int: minRadius]` - Check for selected entities in spherical area. <br />
+`if` `near` `<pos: x, y, z>` `<number: radius>` `[number: minRadius]` - Check for selected entities in spherical area. <br />
 `if` `inside` `<pos: x, y, z>` `<int: sizeX, sizeY, sizeZ>` - Check for selected entities in cubic area. <br />
 `if` `position` `<pos: x, y, z>` - Check for selected entities at specific position. <br />
 `if` `position` `x` `<operator: comparison>` `<number: value>` - Compare the selected entity's x position. <br />
