@@ -147,6 +147,7 @@ There's also a set of built-in variables which are used by the compiler. You can
 `null` `create` `<string: name>` `[string: class]` `[pos: x, y, z]` - Create a null at the specified position. <br />
 `null` `single` `<string: name>` `[string: class]` `[pos: x, y, z]` - Create a null, only allowing one with that name. <br />
 `null` `remove` - Remove the selected null. <br />
+`null` `remove` `[string: name]` `[string: class]` - Remove all nulls with a name, optionally with class too.<br />
 `null` `class` `<string: class>` - Set the selected null(s) class. <br />
 `null` `class` `remove` - Remove class from the selected null(s).
 > NOTE: Null classes work similarly to tags and can be selected through if-statements.
