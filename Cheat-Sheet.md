@@ -34,6 +34,9 @@ Starts and ends with brackets, holding code inside:
 `<number: ___>` - Any decimal or integral value. <br />
 > The number can be any number, positive or negative, that fits inside a 32-bit floating point number. The same time-letter rules apply as the integer.
 
+`<boolean: ___>` - `true` or `false` <br />
+> The boolean simply specifies whether a value is true or false.
+
 `<range: ___>` - A range of values. <br />
 > Specifies an inclusive range of integers that can be inverted or be uncapped. Exactly the same as the regular Minecraft range argument. e.g. 3..999, 0..10, 50..100, !1, !9..100, !..3
 
@@ -143,6 +146,11 @@ There's also a set of built-in variables which are used by the compiler. You can
 `tag` `remove` `<string: name>` - Remove a tag from selected entity. <br />
 `tag` `single` `<string: name>` - Set a 'singleton' tag on the selected entity. Will automatically remove tag from all other entities.
 
+##### Explode
+`explode` `[pos: x, y, z]` `[int: power]` `[int: delay]` `[boolean: fire]` `[boolean: breaks]` <br />
+Creates an explosion. Defaults to executing at `~ ~ ~` with a power of 3, delay of 0, no fire, and breaking blocks enabled.
+> NOTE: Requires exploders to be enabled at the top of the file using `feature exploders`.
+
 ##### Nulls
 `null` `create` `<string: name>` `[string: class]` `[pos: x, y, z]` - Create a null at the specified position. <br />
 `null` `single` `<string: name>` `[string: class]` `[pos: x, y, z]` - Create a null, only allowing one with that name. <br />
@@ -150,6 +158,8 @@ There's also a set of built-in variables which are used by the compiler. You can
 `null` `remove` `[string: name]` `[string: class]` - Remove all nulls with a name, optionally with class too.<br />
 `null` `class` `<string: class>` - Set the selected null(s) class. <br />
 `null` `class` `remove` - Remove class from the selected null(s).
+> NOTE: Requires nulls to be enabled at the top of the file. See [nulls](https://github.com/7UKECREAT0R/MCCompiled/wiki/9.-Nulls).
+
 > NOTE: Null classes work similarly to tags and can be selected through if-statements.
 
 ##### Misc
