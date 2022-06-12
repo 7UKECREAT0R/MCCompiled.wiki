@@ -306,7 +306,7 @@ Functions can also have default parameters that are considered "optional" to pas
 ```js
 function useSpell int manaAmount = 5 {
     mana -= manaAmount
-    print "You used a spell and it consumed {manaAmouna} mana."
+    print "You used a spell and it consumed {manaAmount} mana."
 }
 ```
 Now the parameter `manaAmount` will default to 5 if it's not specified. Now both of these usages are valid:
