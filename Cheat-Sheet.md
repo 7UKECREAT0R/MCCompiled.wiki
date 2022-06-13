@@ -140,6 +140,7 @@ There's also a set of built-in variables which are used by the compiler. You can
 `replace` `<string: src>` `[int: srcData]` `<pos: x1, y1, z1, x2, y2, z2>` `<string: dst>` `[int: dstData]` - Replace src blocks with dst in area. <br />
 `kill` `[selector: others]` - Kill the selected entities or optionally other entities. <br />
 `remove` `[selector: others]` - Immediately remove this entity or optionally other entities from the world. <br />
+`clear` `[selector: others]` `[string: item]` `[int: data]` `[int: maxCount]` - Clear the selected entities, with filters. <br />
 `damage` `<int: amount>` `[damage cause]` `[selector: blame]` - Damage the selected entity, optionally "blaming" a different entity. <br />
 `damage` `<int: amount>` `[damage cause]` `[pos: x, y, z]` - Damage the selected entity, knocking away from a specific location. <br />
 `tag` `add` `<string: name>` - Tag the selected entity. <br />
