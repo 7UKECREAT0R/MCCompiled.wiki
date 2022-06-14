@@ -143,9 +143,12 @@ There's also a set of built-in variables which are used by the compiler. You can
 `clear` `[selector: others]` `[string: item]` `[int: data]` `[int: maxCount]` - Clear the selected entities, with filters. <br />
 `damage` `<int: amount>` `[damage cause]` `[selector: blame]` - Damage the selected entity, optionally "blaming" a different entity. <br />
 `damage` `<int: amount>` `[damage cause]` `[pos: x, y, z]` - Damage the selected entity, knocking away from a specific location. <br />
-`tag` `add` `<string: name>` - Tag the selected entity. <br />
-`tag` `remove` `<string: name>` - Remove a tag from selected entity. <br />
-`tag` `single` `<string: name>` - Set a 'singleton' tag on the selected entity. Will automatically remove tag from all other entities.
+`effect` `clear` - Clear all effects from the selected entities. <br />
+`effect` `<effect: effect>` `[int: seconds]` `[int: amplifier]` - Give an effect to the selected entities. <br />
+`effecth` `<effect: effect>` `[int: seconds]` `[int: amplifier]` - Give a hidden effect to the selected entities. (particles off)<br />
+`tag` `add` `<string: name>` - Tag the selected entities. <br />
+`tag` `remove` `<string: name>` - Remove a tag from selected entities. <br />
+`tag` `single` `<string: name>` - Set a 'singleton' tag on the selected entities. Will automatically remove tag from all other entities.
 
 ##### Explode
 `explode` `[pos: x, y, z]` `[int: power]` `[int: delay]` `[boolean: fire]` `[boolean: breaks]` <br />
@@ -159,8 +162,7 @@ Creates an explosion. Defaults to executing at `~ ~ ~` with a power of 3, delay 
 `null` `remove` `[string: name]` `[string: class]` - Remove all nulls with a name, optionally with class too.<br />
 `null` `class` `<string: class>` - Set the selected null(s) class. <br />
 `null` `class` `remove` - Remove class from the selected null(s).
-> NOTE: Requires nulls to be enabled at the top of the file. See [nulls](https://github.com/7UKECREAT0R/MCCompiled/wiki/9.-Nulls).
-
+> NOTE: Requires nulls to be enabled at the top of the file. See [nulls](https://github.com/7UKECREAT0R/MCCompiled/wiki/9.-Nulls). <br />
 > NOTE: Null classes work similarly to tags and can be selected through if-statements.
 
 ##### Misc
@@ -230,7 +232,7 @@ There are also additional modifiers which cannot be inverted but change how the 
 ## Builders
 Builders are used when commands take in more complex arguments or allow multiple types of the same argument. The statement begins with traditional required and optional arguments; after that, you can begin adding the builder values. <br />
 
-`give` `<string: item>` `[int: amount]` `[int: data]` - Give the selected player an item. <br />
+`give` `<string: item>` `[int: amount]` `[int: data]` - Give the selected playe(r) an item. <br />
 >    `keep` - This item should be kept in the player's inventory after death. <br />
 >    `lockinventory` - This item cannot be removed from the player's inventory. <br />
 >    `lockslot` - This item cannot be moved from its slot or removed in any way. <br />
@@ -244,7 +246,7 @@ If you have your item set to `written_book` , you're able to use these options: 
 >        `author:` `<string: author>` - Set the author of the book. <br />
 >        `page:` `<string: page>` - Add a page to the book. use `\n` to add a new line to the page. <br />
 If you're giving leather armor, you can dye it using: <br />
->        `dye:` `<int: red>` `<int: green>` `<int: blue>` - Dye the armor by setting 0-255 on the red, green, and blue values. <br />
+>        `dye:` `<int: red>` `<int: green>` `<int: blue>` - Dye the armor by setting 0-255 on the red, green, and blue values. 
 
 ## Macros
 ##### Syntax
