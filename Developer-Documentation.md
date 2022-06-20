@@ -52,8 +52,8 @@ Sent back as an 'application/json' string that looks like this:
 
 ### `/compile/projectName`
 Responses:
-- `413 PAYLOAD_TOO_LARGE` if code sent in is larger than 2147483647 bytes.
 - `500 INTERNAL_SERVER_ERROR` if something exploded during compilation.
+- `413 PAYLOAD_TOO_LARGE` if code sent in is larger than 2147483647 bytes.
 - `200 OK` if compilation was performed successfully.
 
 Code is sent in through a UTF-8 encoded string. The content type is ignored. The implementation inside MCCompiled is as follows:
@@ -68,6 +68,7 @@ There is no response data that comes back from this action due to the nature of 
 
 ### `/lint/projectName`
 Responses:
+- `500 INTERNAL_SERVER_ERROR` something blew up big time. like, a fatal compiler exception.
 - `413 PAYLOAD_TOO_LARGE` if code sent in is larger than 2147483647 bytes.
 - `200 OK` valid payload was sent back.
 
