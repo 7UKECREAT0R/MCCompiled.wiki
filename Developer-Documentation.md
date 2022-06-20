@@ -121,21 +121,6 @@ Gathered information on the code successfully.
             ],
             "return": "int"
         }
-    ],
-    "structs": [
-        {
-            "name": "vector",
-            "fields": [
-                {
-                    "name": "x"
-                    "type": "int"
-                },
-                {
-                    "name": "y"
-                    "type": "int"
-                }
-            ]
-        }
     ]
 }
 ```
