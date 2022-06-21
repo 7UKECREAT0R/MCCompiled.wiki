@@ -30,12 +30,17 @@ Running `mc-compiled --protocol` under elevated privileges will register its URL
 To launch the server, start MCCompiled either through the protocol URL, or `mc-compiled --server`. This will start the server that can be interfaced with. The MCCompiled server is a super rudimentary HTTP server which runs on port 11830, so the base address would be: `http://localhost:11830/action/argument` where **action** is the action to be performed.
 
 ### Interfacing
-There are four main endpoints (or "actions") that can be accessed.
+There are five main endpoints (or "actions") that can be accessed.
 
+`/heartbeat` - Ensures connection with the server. <br />
 `/close` - Close the server. <br />
 `/version` - Get the currently running version. <br />
 `/compile/projectName` - Compiles code sent in through a UTF-8 string. <br />
 `/lint/projectName` - Compiles code, suppressing file output and returning information about the compiled code: errors, identifiers, etc...
+
+### `/heartbeat`
+Responses:
+- `200 OK` always (if server is running, of course)
 
 ### `/close`
 Responses:
