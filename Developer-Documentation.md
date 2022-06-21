@@ -52,7 +52,7 @@ Sent back as an 'application/json' string that looks like this:
 
 ### `/compile/projectName`
 Responses:
-- `500 INTERNAL_SERVER_ERROR` if something exploded during compilation.
+- `500 INTERNAL_SERVER_ERROR` if compilation failed. use `/lint` action to get information.
 - `413 PAYLOAD_TOO_LARGE` if code sent in is larger than 2147483647 bytes.
 - `200 OK` if compilation was performed successfully.
 
