@@ -119,8 +119,8 @@ There's also a set of built-in variables which are used by the compiler. You can
 `mc` `<string: command>` - Append Minecraft command manually. <br />
 `select` `<selector: selector>` - Set the selection base for proceeding commands. <br />
 `select` `<selector: selector>` `{}` - If block is right after select, only the code in the block will have that selection. <br />
-`limit` `[int: amount]` - Limit the number of entities which are targeted. If amount is left empty, it will be reset.
-`tp` `<pos: x, y, z>` `[pos: ry, rx]` - Teleport the selected entities to a position; optionally with rotation.<br />
+`limit` `[int: amount]` - Limit the number of entities which are targeted. If amount is left empty, it will be reset. <br />
+`tp` `<pos: x, y, z>` `[pos: ry, rx]` - Teleport the selected entities to a position; optionally with rotation. <br />
 `tp` `<selector: other>` - Teleport selected entities to another entity. <br />
 `tphere` `<selector: entity>` `[pos: offsetX, offsetY, offsetZ]`- Teleport entities to the selected entity, optionally offset. <br />
 `move` `<direction: dir>` `<number: amount>` - Move the selected entities in a direction relative to where they're facing. <br />
