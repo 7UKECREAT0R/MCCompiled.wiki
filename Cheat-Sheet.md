@@ -206,8 +206,8 @@ Creates an explosion. Defaults to executing at `~ ~ ~` with a power of 3, delay 
 `if` `rotation` `x` `<operator: comparison>` `<number: value>` - Compare the selected entity's up/down rotation. <br />
 `if` `rotation` `y` `<operator: comparison>` `<number: value>` - Compare the selected entity's left/right rotation. <br />
 `if` `type` `<string: type>` - Check if the selected entity is of a type. <br />
-`if` `family` `<string: family>` - Check if the selected entity is in an entity family. e.g. "monster" <br />
-`if` `tag` `<string: tag>` - Check if the selected entity is tagged. <br />
+`if` `family` `<string... families>` - Check if the selected entity is in an entity family. e.g., "monster" <br />
+`if` `tag` `<string... tags>` - Check if the selected entity is tagged. <br />
 `if` `mode` `<gamemode: mode>` - Check if the selected player is in a certain gamemode. <br />
 `if` `mode` `<int: mode>` - Check if the selected player is in a certain gamemode using an integer instead. <br />
 `if` `level` `<operator: comparison>` `<int: level>` - Compare the selected player(s) level. <br />
