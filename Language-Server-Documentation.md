@@ -43,7 +43,7 @@ Returns information about the connected server, like MCC version, protocol versi
 Closes the server.
 
 ## `compile`
-Compiles and executes the given code, writing files to the development_x_packs directories. This method will respond with error information similarly to [[#`lint`|lint]] if one occurs.
+Compiles and executes the given code, writing files to the development_x_packs directories. This method will respond with error information similarly to `lint` if one occurs.
 
 Parameters:
 - `code` Base64 encoded string containing all the code for the project.
@@ -106,8 +106,8 @@ The SetSymbols action returns a complex structure which describes all of the PPV
 #### Example Payload
 ```json
 {
-	"action": "setsymbols",
-	
+    "action": "setsymbols",
+
     "ppvs": [ "dinger", "name" ],
     "variables": [
         {
