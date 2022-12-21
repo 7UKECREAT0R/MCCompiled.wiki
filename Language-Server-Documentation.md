@@ -7,11 +7,11 @@ The socket server is, by default, hosted on `ws://localhost:11830/`. The server 
 Messages are sent both ways in UTF-8 JSON format. 
 
 #### Action
-The action must be included in every message, regardless of direction. The action indicates what should be performed on the destination device. Some actions have parameters that are included as regular properties. See the [[#Action List]] to view a reference for all actions that are implemented in the vanilla client and server.
+The action must be included in every message, regardless of direction. The action indicates what should be performed on the destination device. Some actions have parameters that are included as regular properties. See the **Action List** to view a reference for all actions that are implemented in the vanilla client and server.
 ```json
 {
 	"action": "nameOfAction",
-	// ... any additional properties
+	... any additional properties
 }
 ```
 
