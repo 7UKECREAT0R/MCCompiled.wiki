@@ -1,5 +1,3 @@
-![wiki-8](https://user-images.githubusercontent.com/43343249/156776842-e339a8ec-1134-486b-aa6d-c80205ce868e.png)
-
 The compiler alone works well, but there are a number of customization options available which you can use to better suit your uses. To specify these, place them in the command-line command after the file name. Remember that if your file name contains a space anywhere in it, you need to surround it in "quotations." This is an example using four arguments, one of which is shortened:
 ```
 mc-compiled "file name.mcc" --option1 --option2 -o3 --option4
@@ -33,12 +31,15 @@ Output the resource pack (if any) into a specific folder. Use `?project` to deno
 ## Output Development `-od` `--outputdevelopment`
 Output straight into the development folders under `com.mojang`. The best option if you have a development environment.
 
+
 ## Preprocessor Variable `-ppv | --variable` `<name>` `<value>`
 Set a preprocessor variable on the start of the program. This can be used to send in data from other programs. More than one PPV option can be specified, and the value can be either a boolean, float, integer, or defaults to string.
+
 
 ## Special Options
 There are two special options as well that are used alone, without a source file.
 - `mc-compiled --jsonbuilder` - Opens a basic GUI for constructing JSON rawtexts with minimal effort.
 - `mc-compiled --manifest <string: name>` - Generates a behavior manifest file with a set project name.
-- `mc-compiled --regolith` - Designed specifically for the regolith filter. **Replaces MCC files with their finished result, _deleting them_.**
+- `mc-compiled --regolith` - Designed specifically for the regolith filter. **Replaces MCC files with their results, _deleting them permanently_.**
 - `mc-compiled --search` - Search for MCC files and compile them all individually.
+- `mc-compiled --server` - Runs the language server.
