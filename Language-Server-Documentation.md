@@ -77,7 +77,7 @@ Parameters:
 	- `quickfix` May be null. The code that may replace the line in order to fix it, encoded in Base64.
 
 ## `notification`
-Shows a notification in the top right of the user's IDE.
+Indicates that the client should show the user a notification.
 
 Parameters:
 - `text` The text to show in the notification, encoded in Base64.
