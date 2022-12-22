@@ -11,7 +11,7 @@ The action must be included in every message, regardless of direction. The actio
 ```json
 {
 	"action": "nameOfAction",
-	... any additional properties
+	// ... any additional properties
 }
 ```
 
@@ -39,11 +39,17 @@ Parameters:
 ## `info`
 Returns information about the connected server, like MCC version, protocol version, Minecraft version, etc..
 
+## `debug`
+Tells the server to enter/leave debug mode, printing extra information out to the console during compilation/socket interfacing.
+
+Parameters:
+- `debug` A boolean value indicating whether to enable debug mode on the server.
+
 ## `close`
 Closes the server.
 
 ## `compile`
-Compiles and executes the given code, writing files to the development_x_packs directories. This method will respond with error information similarly to `lint` if one occurs.
+Compiles and executes the given code, writing files to the development_x_packs directories. This method will respond with error information similarly to 'lint' if one occurs.
 
 Parameters:
 - `code` Base64 encoded string containing all the code for the project.
@@ -106,8 +112,8 @@ The SetSymbols action returns a complex structure which describes all of the PPV
 #### Example Payload
 ```json
 {
-    "action": "setsymbols",
-
+	"action": "setsymbols",
+	
     "ppvs": [ "dinger", "name" ],
     "variables": [
         {
