@@ -1,3 +1,5 @@
+`version 5.1`
+
 The MCCompiled server is based on a two-way WebSocket connection, and can be started through a protocol URL if the user has it properly installed: `mccompiled://`. The server has partial WebSocket implementation, including message fragmenting.
 
 # Address
@@ -28,7 +30,7 @@ This list serves partially as a guide for implementation, but mostly a reference
 ## Client -> Server
 
 ## `ping`
-Prompts the server to respond with a pong message in a standard UTF-8 string.
+Prompts the server to respond with a pong message. The vanilla server responds with a `notification` action acknowledging the ping.
 
 ## `lint`
 Compiles and executes the given code to check for errors. No files are written.
@@ -37,7 +39,7 @@ Parameters:
 - `code` Base64 encoded string containing all the code for the project.
 
 ## `info`
-Returns information about the connected server, like MCC version, protocol version, Minecraft version, etc..
+Requests information about the connected server, like MCC version, protocol version, Minecraft version, etc.. The server by default responds with a `menu` action containing all relevant information.
 
 ## `debug`
 Tells the server to enter/leave debug mode, printing extra information out to the console during compilation/socket interfacing.
@@ -53,6 +55,7 @@ Compiles and executes the given code, writing files to the development_x_packs d
 
 Parameters:
 - `code` Base64 encoded string containing all the code for the project.
+- `project` Base64 encoded string containing the name of the project to export as.
 
 ## `save`
 Runs a save on the server. This will either save the current file if one is selected, or prompt the user to choose a location/filename.
@@ -79,16 +82,33 @@ Sets the present errors in the code. Called after a compile or lint action to in
 Parameters:
 - `errors` A JSON array containing all errors to highlight. Each error object has the following structure:
 	- `line` The line index of the error.
-	- `error` A description of the error, encoded in Base64.
-	- `quickfix` May be null. The code that may replace the line in order to fix it, encoded in Base64.
+	- `error` Base64 encoded description of the error.
+	- `quickfix` May be null or missing. Base64 encoded code that may replace the line to fix it.
 
 ## `notification`
 Indicates that the client should show the user a notification.
 
 Parameters:
-- `text` The text to show in the notification, encoded in Base64.
-- `color` The CSS color to show the text in.
-- `duration` The number of seconds to show the text for.
+- `text` Base64 encoded text representing the text to show in the notification.
+- `color` A string with the CSS color to show the text in. Not encoded.
+
+## `menu`
+Opens a menu that overrides what the user is currently doing. Can contain HTML, with all elements being placed in an inline div. Note that if you don't include a button to close the menu by calling `removeTakeover()`, the user will be stuck. An example menu to open the Wiki can look like this:
+```html
+<h1>Open Wiki?</h1>
+
+<h2 style="max-width:400px">
+    The wiki contains useful reference information for good code and use of features.
+</h2>
+
+<div>
+    <button onclick="openWiki()">YES</button>
+    <button onclick="removeTakeover()">NO</button>
+</div>
+```
+
+Parameters:
+- `html` Base64 encoded string containing the HTML to show for the menu.
 
 ## `busy`
 Updates the client as to whether the server is busy.
