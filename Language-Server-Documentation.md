@@ -1,4 +1,4 @@
-`version 5.1`
+`version 5.5`
 
 The MCCompiled server is based on a two-way WebSocket connection, and can be started through a protocol URL if the user has it properly installed: `mccompiled://`. The server has partial WebSocket implementation, including message fragmenting.
 
@@ -33,7 +33,7 @@ This list serves partially as a guide for implementation, but mostly a reference
 Prompts the server to respond with a pong message. The vanilla server responds with a `notification` action acknowledging the ping.
 
 ## `lint`
-Compiles and executes the given code to check for errors. No files are written.
+Compiles and executes the given code to check for errors. No files are written. Upon completion, the server always sends the client a "busy" action set to false.
 
 Parameters:
 - `code` Base64 encoded string containing all the code for the project.
@@ -51,30 +51,46 @@ Parameters:
 Closes the server.
 
 ## `compile`
-Compiles and executes the given code, writing files to the development_x_packs directories. This method will respond with error information similarly to 'lint' if one occurs.
+Compiles and executes the given code, writing files to the development_x_packs directories. This method will NOT respond with error information if one occurs. Upon completion, the server always sends the client a "busy" action set to false.
 
 Parameters:
 - `code` Base64 encoded string containing all the code for the project.
 - `project` Base64 encoded string containing the name of the project to export as.
 
 ## `save`
-Runs a save on the server. This will either save the current file if one is selected, or prompt the user to choose a location/filename.
+Runs a save on the server. This will either save the current file if one is selected, or prompt the user to choose a location/filename. Upon completion/cancellation, the server sends the client a "busy" action set to false. The server may encode the project name into the 
 
 Parameters:
 - `code` Base64 encoded string containing the code to be saved.
+- `meta` Fields to store with the project data. Each property in the metadata is one field.
+	*NOTE: The vanilla server will save properties as strings and return them as strings.*
 
 ## `load`
-Prompts the user on the server-side to open a file, thus selecting a new target file and loading the code inside. The server should send a packet to the client with the new code after this process has ended.
+Prompts the user on the server-side to open a file, thus selecting a new target file and loading the code inside. The server should send a "postload" to the client with the new code after this process has ended. Upon completion/cancellation, the server sends the client a "busy" action set to false.
+
+## `openfolder`
+Makes a request to open a folder on the filesystem.
+
+Parameters:
+- `folder` The key of the folder to open, not encoded.
+	Valid keys include:
+	1. `current` The current working directory.
+	2. `user` The user directory.
+	3. `bp` The com.mojang development_behavior_packs directory.
+	4. `rp` The com.mojang development_resource_packs directory.
+	5. `install` The server's installation directory.
 
 ---
 
 ## Server -> Client
 
-## `settextarea`
-Sets the value of the code in the text area. Called after a load operation has finished.
+## `postload`
+Sets the value of the code in the text area and sends over any project metadata. Called after a load operation has finished.
 
 Parameters:
 - `code` Base64 encoded string containing the text to be applied.
+- `meta` Fields from when the project was saved. Each property in the metadata is one field.
+	*NOTE: The vanilla server will save properties as strings and return them as strings.*
 
 ## `seterrors`
 Sets the present errors in the code. Called after a compile or lint action to indicate where in the code the errors are located.
@@ -102,10 +118,18 @@ Opens a menu that overrides what the user is currently doing. Can contain HTML, 
 </h2>
 
 <div>
-    <button onclick="openWiki()">YES</button>
+    <button onclick="wiki()">YES</button>
     <button onclick="removeTakeover()">NO</button>
 </div>
+
+<!-- Script for the button press function below -->
+<script>
+	function wiki() {
+		window.location.href = "https://github.com/7UKECREAT0R/MCCompiled/wiki/Cheat-Sheet";
+	}
+</script>
 ```
+
 
 Parameters:
 - `html` Base64 encoded string containing the HTML to show for the menu.
@@ -117,55 +141,16 @@ Parameters:
 - `busy` A boolean value indicating if the server is busy.
 
 ## `setsymbols`
-Sets the current symbols/identifiers that are known after the latest lint operation. The JSON structure is quite complex, so an example is provided below this.
+Sets the current symbols/identifiers that are known after the latest lint operation. The SetSymbols action returns a complex structure which describes all of the PPVs, variables, and functions that are currently in the project.
 
-# SetSymbols Structure
-The SetSymbols action returns a complex structure which describes all of the PPVs, variables, and functions that are currently in the project. Variables may include extra information depending on their `type`.
-
-#### Valid Types as of 1.1
-- `int` - Integer type.  
-- `decimal` - Decimal type. Requires 'precision' integer field.  
-- `bool` - Boolean type.  
-- `time` - Time type.
-- `struct` - Struct type. Requires 'structName' string field.
-
-#### Example Payload
-```json
-{
-	"action": "setsymbols",
-	
-    "ppvs": [ "dinger", "name" ],
-    "variables": [
-        {
-            "name": "isRunning",
-            "type": "bool"
-        },
-        {
-            "name": "score",
-            "type": "int"
-        },
-        {
-            "name": "multiplier",
-            "type": "decimal",
-            "precision": 3
-        }
-    ],
-    "functions": [
-        {
-            "name": "reset",
-            "arguments": [],
-            "return": null
-        },
-        {
-            "name": "square",
-            "arguments": [
-                {
-                    "name": "num"
-                    "type": "int"
-                }
-            ],
-            "return": "int"
-        }
-    ]
-}
-```
+Parameters:
+- `ppvs` An array of strings for all PPVs.
+- `variables` An array of "variable" objects.
+	Each variable object's format:
+	1. `name` A string containing the name of the variable.
+	2. `type` A string containing the name of the variable's type.
+- `functions` An array of "function" objects.
+	Each function object's format:
+	1. `name` A string containing the name of the function.
+	2. `arguments` An array of variable objects (see above) describing the arguments of the function.
+	3. `return` A string containing the name of the return type.
