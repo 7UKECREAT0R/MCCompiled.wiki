@@ -1,4 +1,4 @@
-`version 5.5`
+`version 5.6`
 
 The MCCompiled server is based on a two-way WebSocket connection, and can be started through a protocol URL if the user has it properly installed: `mccompiled://`. The server has partial WebSocket implementation, including message fragmenting.
 
@@ -62,8 +62,7 @@ Runs a save on the server. This will either save the current file if one is sele
 
 Parameters:
 - `code` Base64 encoded string containing the code to be saved.
-- `meta` Fields to store with the project data. Each property in the metadata is one field.
-	*NOTE: The vanilla server will save properties as strings and return them as strings.*
+- `meta` Optional JSON metadata to save alongside the file. Will be returned on file load.
 
 ## `load`
 Prompts the user on the server-side to open a file, thus selecting a new target file and loading the code inside. The server should send a "postload" to the client with the new code after this process has ended. Upon completion/cancellation, the server sends the client a "busy" action set to false.
@@ -89,8 +88,7 @@ Sets the value of the code in the text area and sends over any project metadata.
 
 Parameters:
 - `code` Base64 encoded string containing the text to be applied.
-- `meta` Fields from when the project was saved. Each property in the metadata is one field.
-	*NOTE: The vanilla server will save properties as strings and return them as strings.*
+- `meta` Optional JSON metadata saved alongside the file. Will be an empty object `{}` if none.
 
 ## `seterrors`
 Sets the present errors in the code. Called after a compile or lint action to indicate where in the code the errors are located.
