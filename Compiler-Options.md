@@ -43,3 +43,7 @@ There are two special options as well that are used alone, without a source file
 - `mc-compiled --regolith` - Designed specifically for the regolith filter. **Replaces MCC files with their results, _deleting them permanently_.**
 - `mc-compiled --search` - Search for MCC files and compile them all individually.
 - `mc-compiled --server` - Runs the language server.
+- `mc-compiled --protocol` - Installs the language server protocol URL.
+- `mc-compiled --protocol_remove` - Uninstalls the language server protocol URL.
+- `mc-compiled --info` - (1.10+) Displays version/executable info suitable to be read by other applications. Used by the installer to detect version.
+- `mc-compiled --version` - User friendly version display.
