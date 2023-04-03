@@ -20,4 +20,4 @@ print "Hello Minecraft!"
 You can compile this from the IDE by pressing "Compile" and it will be outputted to a behavior pack with whatever your project name is in the com.mojang development folders. If you're compiling manually, you can run `mc-compiled -od <filename>` to compile to the development folders. You're good to go! Hop ingame, add the behavior pack in, and run the top level function (whatever your project name is) to see the result. From this point, compiling again and typing `/reload` is all that's needed to make a change.
 
 # From Here...
-See the [Cheat Sheet] for all the current commands and how to use them, including some extra substance for language basics. Actual guides will be added here to the wiki soon.
+See the [Cheat Sheet](https://github.com/7UKECREAT0R/MCCompiled/wiki/Cheat-Sheet) for all the current commands and how to use them, including some extra substance for language basics. Actual guides will be added here to the wiki soon.
