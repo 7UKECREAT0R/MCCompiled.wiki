@@ -1,4 +1,4 @@
-`version 5.6`
+`version 5.7`
 
 The MCCompiled server is based on a two-way WebSocket connection, and can be started through a protocol URL if the user has it properly installed: `mccompiled://`. The server has partial WebSocket implementation, including message fragmenting.
 
@@ -83,6 +83,12 @@ Parameters:
 
 ## Server -> Client
 
+## `version`
+Sent to clients upon loading. Contains an integer representing the version of the server, usually the version * 1000. For example, version `1.13` sends `1130` over. Present since server 1.13 and spec version 5.7.
+
+Parameters:
+- `version` An integer representing the current version. Explained above.
+
 ## `postload`
 Sets the value of the code in the text area and sends over any project metadata. Called after a load operation has finished.
 
@@ -133,7 +139,7 @@ Parameters:
 - `html` Base64 encoded string containing the HTML to show for the menu.
 
 ## `busy`
-Updates the client as to whether the server is busy.
+Updates the client as to whether the server is busy. The client should disable any buttons that cause the server to perform an action during this period. The server will consistently re-enable the buttons when it is finished.
 
 Parameters:
 - `busy` A boolean value indicating if the server is busy.
@@ -147,8 +153,15 @@ Parameters:
 	Each variable object's format:
 	1. `name` A string containing the name of the variable.
 	2. `type` A string containing the name of the variable's type.
+	3. `docs` Base64 encoded string containing the documentation for this variable.
 - `functions` An array of "function" objects.
 	Each function object's format:
 	1. `name` A string containing the name of the function.
 	2. `arguments` An array of variable objects (see above) describing the arguments of the function.
 	3. `return` A string containing the name of the return type.
+	4. `docs` Base64 encoded string containing the documentation for this function.
+- `macros` An array of "macro" objects.
+	Each macro object's format:
+	1. `name` A string containing the name of the macro.
+	2. `arguments` An array of strings representing the macro's arguments.
+	3. `docs` Base64 encoded string containing the documentation for this function.
