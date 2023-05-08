@@ -30,7 +30,7 @@ Descriptions of the upcoming types that will be present in the different command
 ---
 
 # Commands
-All of the commands in the language (version 1.11). The command ID is the first word of the line, followed by the arguments it gives. Each command parameter includes the type it's allowed to be and its name. A required parameter is surrounded in \<angle brackets\>, and an optional parameter is surrounded in [square brackets].
+All of the commands in the language (version 1.13). The command ID is the first word of the line, followed by the arguments it gives. Each command parameter includes the type it's allowed to be and its name. A required parameter is surrounded in \<angle brackets\>, and an optional parameter is surrounded in [square brackets].
 
 ---
 ## Category: preprocessor
@@ -351,10 +351,9 @@ Create an explosion at a specific position with optional positioning, power, del
 
 #### Create/Remove Dummy Entity `dummy`
 Create a dummy entity, remove the selected ones, or manage the classes on the selected ones. Requires feature 'DUMMIES' to be enabled.
-- `dummy` `<id: create>` `<string: name>` `[string: class]` `[coord: x]` `[coord: y]` `[coord: x]`
-- `dummy` `<id: remove>` `<string: name>` `[string: class]`
-- `dummy` `<id: class>` `<id: remove>`
-- `dummy` `<id: class>` `<string: class>`
+- `dummy` `create` `<string: name>` `[string: tag]` `[coord: x]` `[coord: y]` `[coord: x]`
+- `dummy` `remove` `<string: name>` `[string: tag]`
+- `dummy` `single` `<string: name>` `[string: tag]`
 
 #### Enable Feature `feature`
 Enables a feature to be used for this project, generating any of the necessary files.
