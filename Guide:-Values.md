@@ -55,7 +55,7 @@ scoreUntilNextLevel = ((score / scoreBetweenLevels + 1) * scoreBetweenLevels) - 
 
 
 # Printing
-Some commands implement "raw-text," such as `print`, `actionbar`, and `title`; However, the raw-text part of the commands don't work like Minecraft raw-text JSON. All raw-text inputs simply take a string input, which is just text surrounded by either 'single quotes' or "double quotes." When writing an input for a command that supports raw-text, you can insert a selector/value/other expression by surrounding it in {curly braces}. If you don't want an expression to be processed, simply start it with a \{backslash} like so. The backslash will be omitted, and whatever is inside the curly braces will not be evaluated.
+Some commands implement "raw-text," such as `print`, `actionbar`, and `title`; However, the raw-text part of the commands don't work like Minecraft raw-text JSON. All raw-text inputs simply take a string input, which is just text surrounded by either 'single quotes' or "double quotes." When writing an input for a command that supports raw-text, you can insert a selector/value/other expression by surrounding it in {curly braces}. If you don't want an expression to be processed, simply start it with a backslash \\{like so}. The backslash will be omitted, and whatever is inside the curly braces will not be evaluated.
 
 Here is an example of how to use expressions in the `print` command to make a personalized message!:
 ```ts
@@ -153,6 +153,7 @@ When specifying a time raw, you need to use the number of ticks. For example, to
 - `s` seconds, multiplies the number by 20.
 - `m` minutes, multiplies the number by 1200.
 - `h` hours, multiplies the number by 72000.
+
 When used with commands that have time inputs, the number is automatically balanced to match that time format. The `effect` command takes a seconds input, so if `48t` (ticks) was specified, it would automatically be converted/rounded to 2 to match the command's format.
 
 To mix time suffixes, simply add them together using the addition (`+`) operator.
