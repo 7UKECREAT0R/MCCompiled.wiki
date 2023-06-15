@@ -30,7 +30,7 @@ Descriptions of the upcoming types that will be present in the different command
 ---
 
 # Commands
-All of the commands in the language (version 1.13). The command ID is the first word of the line, followed by the arguments it gives. Each command parameter includes the type it's allowed to be and its name. A required parameter is surrounded in \<angle brackets\>, and an optional parameter is surrounded in [square brackets].
+All of the commands in the language (version 1.14). The command ID is the first word of the line, followed by the arguments it gives. Each command parameter includes the type it's allowed to be and its name. A required parameter is surrounded in \<angle brackets\>, and an optional parameter is surrounded in [square brackets].
 
 ---
 ## Category: preprocessor
@@ -150,7 +150,7 @@ Swaps the values of two preprocessor variables
 
 ---
 ## Category: text
-Commands which display text to players through FStrings.
+Commands which display text to players through FStrings, or manipulate text otherwise.
 
 
 #### Print to All Players `globalprint`
@@ -165,6 +165,10 @@ Prints a chat message to the executing player, or to the given one if specified.
 #### Say `say`
 Send a plain-text message as the executing entity. Plain selectors can be used, but not variables.
 - `say` `<string: message>`
+
+#### Set Active Language `lang`
+Sets the active lang file (examples: en_US, pt_BR). Once set, all text will automatically be localized into that lang file; including FStrings.
+- `lang` `<id: locale>`
 
 #### Show Actionbar `actionbar`
 Displays an actionbar on the screen of the executing player, or to the given one if specified. Supports format strings.
@@ -231,14 +235,20 @@ Rotates the given entities a certain number of degrees horizontally and vertical
 - `rotate` `<selector: source>` `<int: y>` `<int: x>`
 
 #### Tag Entity `tag`
-Adds, removes, or singles out a tag on the given entities.
+Adds, removes, or singles out a tag on the given entities, or all registered ones.
 - `tag` `<selector: target>` `<id: mode>` `<string: name>`
+- `tag` `<id: all>` `<id: mode>` `<string: name>`
 
 #### Teleport Entity `tp`
-Teleports the given entities to a specific position, selector, "name:type" of entity, or name of another managed entity (e.g., dummy entities).
-- `tp` `<selector: source>` `<coord: x>` `<coord: y>` `<coord: z>`
-- `tp` `<selector: source>` `<selector: other>`
-- `tp` `<selector: source>` `<string: other>`
+Teleports the executing/given entities to a specific position, selector, "name:type" of entity, or name of another managed entity (e.g., dummy entities).
+- `tp` `<coord: x>` `<coord: y>` `<coord: z>` `[id: facing]` `[selector: face entity]` `[bool: check for blocks]`
+- `tp` `<coord: x>` `<coord: y>` `<coord: z>` `[id: facing]` `[coord: facing x]` `[coord: facing y]` `[coord: facing z]` `[bool: check for blocks]`
+- `tp` `<selector: source>` `<coord: x>` `<coord: y>` `<coord: z>` `[id: facing]` `[selector: face entity]` `[bool: check for blocks]`
+- `tp` `<selector: source>` `<coord: x>` `<coord: y>` `<coord: z>` `[id: facing]` `[coord: facing x]` `[coord: facing y]` `[coord: facing z]` `[bool: check for blocks]`
+- `tp` `<selector: source>` `<selector: other>` `[id: facing]` `[selector: face entity]` `[bool: check for blocks]`
+- `tp` `<selector: source>` `<selector: other>` `[id: facing]` `[coord: facing x]` `[coord: facing y]` `[coord: facing z]` `[bool: check for blocks]`
+- `tp` `<selector: source>` `<string: other>` `[id: facing]` `[selector: face entity]` `[bool: check for blocks]`
+- `tp` `<selector: source>` `<string: other>` `[id: facing]` `[coord: facing x]` `[coord: facing y]` `[coord: facing z]` `[bool: check for blocks]`
 
 ---
 ## Category: blocks
@@ -327,6 +337,7 @@ Ends the execution of the code entirely by hitting the function command limit.
 
 #### If Statement `if`
 Allows comparison of variables, along with a huge collection of other criteria. Can be chained together by the keyword 'and' and inverted by the keyword 'not'. Only runs the proceeding statement/code-block for entities where the condition returns true.
+- `if` `<not: not>` `<value: boolean>`
 - `if` `<value: boolean>`
 - `if` `<value: score>` `<compare: comparison>` `<value: other>`
 - `if` `<selector: check for match>`
@@ -349,15 +360,15 @@ Commands related to the optionally enable-able features in the language.
 Create an explosion at a specific position with optional positioning, power, delay, fire, and block breaking settings. Requires feature 'EXPLODERS' to be enabled.
 - `explode` `[coord: x]` `[coord: y]` `[coord: z]` `[int: power]` `[int: delay]` `[id: causes fire]` `[id: breaks blocks]`
 
-#### Create/Remove Dummy Entity `dummy`
-Create a dummy entity, remove the selected ones, or manage the classes on the selected ones. Requires feature 'DUMMIES' to be enabled.
-- `dummy` `create` `<string: name>` `[string: tag]` `[coord: x]` `[coord: y]` `[coord: x]`
-- `dummy` `remove` `<string: name>` `[string: tag]`
-- `dummy` `single` `<string: name>` `[string: tag]`
-
 #### Enable Feature `feature`
 Enables a feature to be used for this project, generating any of the necessary files.
 - `feature` `<id: feature name>`
+
+#### Manage Dummy Entities `dummy`
+Create a dummy entity, remove the selected ones, or manage the classes on the selected ones. Requires feature 'DUMMIES' to be enabled.
+- `dummy` `<id: create>` `<string: name>` `[string: tag]` `[coord: x]` `[coord: y]` `[coord: x]`
+- `dummy` `<id: single>` `<string: name>` `[string: tag]` `[coord: x]` `[coord: y]` `[coord: x]`
+- `dummy` `<id: remove>` `<string: name>` `[string: tag]`
 
 ---
 ## Category: other
