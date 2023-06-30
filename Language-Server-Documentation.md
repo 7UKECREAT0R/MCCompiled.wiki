@@ -1,4 +1,4 @@
-`version 5.7`
+`version 5.8`
 
 The MCCompiled server is based on a two-way WebSocket connection, and can be started through a protocol URL if the user has it properly installed: `mccompiled://`. The server has partial WebSocket implementation, including message fragmenting.
 
@@ -79,6 +79,16 @@ Parameters:
 	4. `rp` The com.mojang development_resource_packs directory.
 	5. `install` The server's installation directory.
 
+## `property`
+Set a project property for the project. The property will be stored along with the project file when saved, and restored when it's loaded. The vanilla server has a couple of built in properties that work like the CLI arguments.
+
+Parameters:
+- `name` Base64 encoded string containing the name of the property.
+	Built in names:
+	- `debug: bool` --> Enables debugging on the server, similar to `--debug`/`-db`
+	- `decorate: bool` --> Enables decoration on the server, similar to `--decorate`/`-dc`
+- `value`  Base64 encoded string containing the value of the property.
+
 ---
 
 ## Server -> Client
@@ -95,6 +105,16 @@ Sets the value of the code in the text area and sends over any project metadata.
 Parameters:
 - `code` Base64 encoded string containing the text to be applied.
 - `meta` Optional JSON metadata saved alongside the file. Will be an empty object `{}` if none.
+
+## `properties`
+List of every property defined in the active project.
+
+Parameters:
+- `properties` Array of property objects. Will be an empty array `[]` if none.
+
+Each property object has the following structure:
+- `name` Base64 encoded string containing the name of the property.
+- `value` Base64 encoded string containing the value of the property.
 
 ## `seterrors`
 Sets the present errors in the code. Called after a compile or lint action to indicate where in the code the errors are located.
